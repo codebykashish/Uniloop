@@ -35,7 +35,6 @@
         <a class="sidebar-link" href="profile.php">My Profile</a>
       </nav>
       <div class="app-sidebar__footer">
-        <a class="sidebar-link" href="../index.php">Public Home</a>
         <a class="sidebar-link" href="../index.php">Log Out</a>
       </div>
     </aside>

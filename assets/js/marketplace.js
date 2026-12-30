@@ -281,7 +281,15 @@
   }
 
   // =========================================================
-  // EXPLORE / BROWSE PAGE (explore.php)
+  // STUDENT SAVED RESOURCES GRID (student/saved.php)
+  // =========================================================
+  const savedGridEl = document.getElementById('savedGrid');
+  if (savedGridEl) {
+    attachCardGridActions(savedGridEl, '../');
+  }
+
+  // =========================================================
+  // EXPLORE / BROWSE PAGE (explore.php & student/explore.php)
   // =========================================================
   const grid = document.getElementById('listingsGrid');
   if (grid) {

@@ -78,12 +78,12 @@
     </section>
 
     <aside class="auth-visual" aria-hidden="true">
+      <img src="assets/images/auth-illustration.jpg" alt="Illustrated students exchanging textbooks and study notes on campus">
       <div class="auth-visual__caption">
         <span class="hero__eyebrow">BE PART OF THE LOOP</span>
         <h2>Start sharing and discovering study materials.</h2>
-        <p style="color: rgba(255,255,255,0.78); margin-bottom: 0;">Client-side validation only. Passwords are never stored or transmitted.</p>
+        <p style="color: rgba(255,255,255,0.85); margin-bottom: 0;">Client-side validation only. Passwords are never stored or transmitted.</p>
       </div>
-      <img src="assets/images/hero-students.svg" alt="Illustrated students with floating textbooks and notebooks">
     </aside>
   </main>
 

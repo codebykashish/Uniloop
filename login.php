@@ -66,12 +66,12 @@
     </section>
 
     <aside class="auth-visual" aria-hidden="true">
+      <img src="assets/images/auth-illustration.jpg" alt="Illustrated students exchanging textbooks and study notes on campus">
       <div class="auth-visual__caption">
         <span class="hero__eyebrow">Buy. Sell. Swap. Share.</span>
         <h2>Keep academic resources circulating on campus.</h2>
-        <p style="color: rgba(255,255,255,0.78); margin-bottom: 0;">Connect with fellow students to find affordable textbooks, lecture notes and lab manuals.</p>
+        <p style="color: rgba(255,255,255,0.85); margin-bottom: 0;">Connect with fellow students to find affordable textbooks, lecture notes and lab manuals.</p>
       </div>
-      <img src="assets/images/hero-students.svg" alt="Illustrated students with floating textbooks and notebooks">
     </aside>
   </main>
 
