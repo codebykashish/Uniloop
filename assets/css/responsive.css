@@ -34,7 +34,8 @@
     position: static;
   }
 
-  .overview-strip {
+  .overview-strip,
+  .dash-action-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }

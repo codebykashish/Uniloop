@@ -26,7 +26,7 @@
       </a>
       <div class="app-sidebar__role">Student Area</div>
       <nav class="sidebar-nav">
-        <a class="sidebar-link" href="dashboard.php">Overview</a>
+        <a class="sidebar-link" href="dashboard.php">Dashboard</a>
         <a class="sidebar-link" href="explore.php">Explore</a>
         <a class="sidebar-link" href="listings.php">My Listings</a>
         <a class="sidebar-link is-active" href="requests.php">My Requests</a>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Dashboard — UniLoop</title>
+  <title>Dashboard — UniLoop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
 
       <div class="app-sidebar__role">Student Area</div>
       <nav class="sidebar-nav">
-        <a class="sidebar-link is-active" href="dashboard.php">Overview</a>
+        <a class="sidebar-link is-active" href="dashboard.php">Dashboard</a>
         <a class="sidebar-link" href="explore.php">Explore</a>
         <a class="sidebar-link" href="listings.php">My Listings</a>
         <a class="sidebar-link" href="requests.php">My Requests</a>
@@ -45,10 +45,9 @@
     <main class="app-main">
       <div class="page-header">
         <div>
-          <h1 class="page-header__title">Welcome back, Maya</h1>
-          <p class="text-muted" style="margin-bottom: 0;">Here is what is happening across your listings and requests.</p>
+          <h1 class="page-header__title">Dashboard</h1>
+          <p class="text-muted" style="margin-bottom: 0;">Welcome back, Maya. Quick access to your listings, requests and campus materials.</p>
         </div>
-        <a class="btn btn-primary" href="listings.php?add=1">+ Add Listing</a>
       </div>
 
       <!-- Clean Scannable Summary Strip -->
@@ -71,69 +70,66 @@
         </a>
       </section>
 
-      <div class="overview-grid">
-        <!-- Left Column: Incoming Requests Needing Action -->
-        <section class="card">
-          <div class="overview-section-head">
-            <h2>Incoming Requests</h2>
-            <a href="received-requests.php" style="font-size: 0.875rem; font-weight: 600;">View by product</a>
-          </div>
+      <!-- Box-Box Action Cards -->
+      <section class="dash-action-grid" aria-label="Quick actions">
+        <a class="dash-action-card dash-action-card--add" href="listings.php?add=1">
+          <span class="dash-action-card__circle" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </span>
+          <strong>Add Listing</strong>
+          <span>Post a book or notes</span>
+        </a>
 
-          <div class="overview-list-row">
-            <div>
-              <strong style="display: block; color: var(--color-navy); font-size: 0.9375rem;">Web Engineering Notes &amp; Cheat Sheets</strong>
-              <span class="text-muted" style="font-size: 0.8125rem;">Nadeesha Gamage · Dec 29</span>
-            </div>
-            <span class="badge badge-pending">Pending</span>
-          </div>
+        <a class="dash-action-card" href="explore.php">
+          <span class="dash-action-card__circle" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <strong>Explore Materials</strong>
+          <span>Browse campus listings</span>
+        </a>
 
-          <div class="overview-list-row">
-            <div>
-              <strong style="display: block; color: var(--color-navy); font-size: 0.9375rem;">Discrete Mathematics Textbook</strong>
-              <span class="text-muted" style="font-size: 0.8125rem;">Supun Rathnayake · Dec 27</span>
-            </div>
-            <span class="badge badge-pending">Pending</span>
-          </div>
+        <a class="dash-action-card" href="received-requests.php">
+          <span class="dash-action-card__circle" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </span>
+          <strong>Received Requests</strong>
+          <span>2 pending replies</span>
+        </a>
 
-          <div class="overview-list-row">
-            <div>
-              <strong style="display: block; color: var(--color-navy); font-size: 0.9375rem;">Physics Lab Kit</strong>
-              <span class="text-muted" style="font-size: 0.8125rem;">Kavindi Jayasuriya · Dec 22</span>
-            </div>
-            <span class="badge badge-accepted">Accepted</span>
-          </div>
-        </section>
+        <a class="dash-action-card" href="profile.php">
+          <span class="dash-action-card__circle" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <strong>My Profile</strong>
+          <span>Photo &amp; campus info</span>
+        </a>
+      </section>
 
-        <!-- Right Column: Clean Quick Actions -->
-        <section class="card">
-          <div class="overview-section-head">
-            <h2>Quick Actions</h2>
-          </div>
-
-          <div class="shortcut-list">
-            <a class="shortcut-item" href="listings.php?add=1">
-              <span>Post a new book or notes</span>
-              <span>+</span>
-            </a>
-            <a class="shortcut-item" href="explore.php">
-              <span>Explore campus materials</span>
-              <span>Browse</span>
-            </a>
-            <a class="shortcut-item" href="received-requests.php">
-              <span>Reply to requests</span>
-              <span>2 new</span>
-            </a>
-            <a class="shortcut-item" href="profile.php">
-              <span>Update profile photo</span>
-              <span>Edit</span>
-            </a>
-          </div>
-        </section>
-      </div>
+      <!-- Explore Preview Cards inside Dashboard -->
+      <section style="margin-top: 32px;" aria-label="Explore campus materials">
+        <div class="overview-section-head">
+          <h2>From Explore</h2>
+          <a href="explore.php" style="font-size: 0.875rem; font-weight: 600;">See all</a>
+        </div>
+        <div id="dashboardExploreGrid" class="listings-grid"></div>
+      </section>
     </main>
   </div>
 
+  <script src="../data/mock-data.js"></script>
   <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/marketplace.js"></script>
   <script src="../assets/js/dashboard.js"></script>
 </body>
 </html>

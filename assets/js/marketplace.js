@@ -85,6 +85,41 @@
   }
 
   // =========================================================
+  // STUDENT DASHBOARD 3-ITEM EXPLORE PREVIEW (student/dashboard.php)
+  // =========================================================
+  const dashExploreGrid = document.getElementById('dashboardExploreGrid');
+  if (dashExploreGrid) {
+    dashExploreGrid.innerHTML = data.listings
+      .slice(0, 3)
+      .map((item) => renderListingCard(item, 'h3', { showActions: true, basePath: '../' }))
+      .join('');
+
+    dashExploreGrid.addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('[data-card-save]');
+      if (saveBtn) {
+        const id = Number(saveBtn.getAttribute('data-card-save'));
+        if (savedIds.has(id)) {
+          savedIds.delete(id);
+          saveBtn.classList.remove('is-saved');
+          saveBtn.setAttribute('aria-pressed', 'false');
+          if (window.UniLoopToast) window.UniLoopToast('Removed from Saved Resources.', 'info');
+        } else {
+          savedIds.add(id);
+          saveBtn.classList.add('is-saved');
+          saveBtn.setAttribute('aria-pressed', 'true');
+          if (window.UniLoopToast) window.UniLoopToast('Saved to your Saved Resources.', 'success');
+        }
+        return;
+      }
+      const reportBtn = e.target.closest('[data-card-report]');
+      if (reportBtn) {
+        const id = Number(reportBtn.getAttribute('data-card-report'));
+        window.location.href = `report.php?id=${id}`;
+      }
+    });
+  }
+
+  // =========================================================
   // EXPLORE / BROWSE PAGE (explore.php)
   // =========================================================
   const grid = document.getElementById('listingsGrid');
