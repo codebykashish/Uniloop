@@ -164,82 +164,133 @@
 }
 
 .solution-panel {
+  background: transparent;
+  padding: 0;
+}
+
+.solution-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.solution-mini-card {
   background: var(--color-warm-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: var(--space-6);
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
-.solution-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
+.solution-mini-card:hover {
+  transform: translateY(-2px);
+  border-color: #D7D2F0;
+  box-shadow: var(--shadow-sm);
 }
 
-.solution-list li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  font-weight: 500;
-  color: var(--color-charcoal);
-}
-
-.solution-list__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-purple);
-  flex-shrink: 0;
-}
-
-/* How It Works */
-.how-section {
-  background-color: var(--color-lavender-soft);
-}
-
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-8);
-}
-
-.step-card {
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  padding: var(--space-8) var(--space-6);
-}
-
-.step-card__icon {
-  width: 56px;
-  height: 56px;
+.solution-mini-card__circle {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--space-3);
   border-radius: 50%;
   background: var(--color-lavender);
   color: var(--color-purple);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: var(--space-5);
 }
 
-.step-card__num {
+.solution-mini-card h3 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+.solution-mini-card p {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+/* How It Works — Visual Horizontal Flow */
+.how-section {
+  background-color: var(--color-lavender-soft);
+}
+
+.how-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.how-flow::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  border-top: 2px dashed #CFC8F2;
+  z-index: 0;
+}
+
+.how-step {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 var(--space-4);
+}
+
+.how-step__node {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--space-4);
+}
+
+.how-step__circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-white);
+  border: 2px solid #E2DCFA;
+  color: var(--color-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.how-step__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-purple);
+  color: var(--color-white);
   font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.how-step h3 {
+  font-size: 1.25rem;
   margin-bottom: var(--space-2);
 }
 
-.step-card h3 {
-  font-size: 1.25rem;
-  margin-bottom: var(--space-3);
-}
-
-.step-card p {
+.how-step p {
+  font-size: 0.9375rem;
   color: var(--color-muted);
-  margin-bottom: 0;
+  margin: 0;
 }
 
 /* Join Our Community Banner (Lavender Illustrated + Signup Form) */

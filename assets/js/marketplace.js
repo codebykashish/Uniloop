@@ -8,7 +8,7 @@
   function formatModeLabel(mode) {
     if (mode === 'sell') return 'Sell';
     if (mode === 'swap') return 'Swap';
-    if (mode === 'borrow') return 'Borrow';
+    if (mode === 'borrow') return 'Borrow · Free';
     return mode;
   }
 
@@ -17,30 +17,38 @@
   }
 
   function getExchangeSummary(item) {
-    if (item.mode === 'sell') return item.price || 'Price on request';
+    if (item.mode === 'sell') {
+      return item.price === 'Free' || item.price === '0' ? 'Free (LKR 0)' : (item.price || 'Price on request');
+    }
     if (item.mode === 'swap') return item.swapPreference || 'Open to academic swap';
-    if (item.mode === 'borrow') return item.expectedReturn ? `Return by ${item.expectedReturn}` : 'Short-term borrow';
+    if (item.mode === 'borrow') {
+      return item.expectedReturn ? `Free to Borrow · Return by ${item.expectedReturn}` : 'Free to Borrow';
+    }
     return '';
   }
 
-  function renderListingCard(item) {
+  function renderListingCard(item, headingTag = 'h3', options = { showActions: true }) {
+    const ratingText = item.conditionRating ? `★ ${item.conditionRating}/5 · ` : '';
+    const footerHtml = options.showActions
+      ? `<div class="listing-card__footer">
+            <span class="badge badge-${item.status}">${formatStatusLabel(item.status)}</span>
+            <a class="btn btn-primary btn-sm" href="listing.php?id=${item.id}">View Details</a>
+          </div>`
+      : '';
     return `
       <article class="listing-card">
         <div class="listing-card__media">
           <img src="${item.image}" alt="${item.title}">
+          <span class="badge badge-${item.mode} listing-card__mode-badge">${formatModeLabel(item.mode)}</span>
         </div>
         <div class="listing-card__body">
           <div class="listing-card__meta">
             <span class="listing-card__category">${item.category} · ${item.courseCode}</span>
-            <span class="badge badge-${item.mode}">${formatModeLabel(item.mode)}</span>
           </div>
-          <h3 class="listing-card__title">${item.title}</h3>
-          <p class="listing-card__detail">${getExchangeSummary(item)}</p>
-          <p class="listing-card__sub">${item.subject} · ${item.condition}</p>
-          <div class="listing-card__footer">
-            <span class="badge badge-${item.status}">${formatStatusLabel(item.status)}</span>
-            <a class="btn btn-primary btn-sm" href="listing.php?id=${item.id}">View Details</a>
-          </div>
+          <${headingTag} class="listing-card__title">${item.title}</${headingTag}>
+          <div class="listing-card__exchange">${getExchangeSummary(item)}</div>
+          <p class="listing-card__sub">${item.subject} · ${ratingText}${item.condition}</p>
+          ${footerHtml}
         </div>
       </article>`;
   }
@@ -48,9 +56,12 @@
   // =========================================================
   // LANDING PAGE 3-ITEM EXPLORE PREVIEW (index.php)
   // =========================================================
-  constGrid = document.getElementById('explorePreviewGrid');
+  const previewGrid = document.getElementById('explorePreviewGrid');
   if (previewGrid) {
-   Grid.innerHTML = data.listings.slice(0, 3).map(renderListingCard).join('');
+    previewGrid.innerHTML = data.listings
+      .slice(0, 3)
+      .map((item) => renderListingCard(item, 'h3', { showActions: false }))
+      .join('');
   }
 
   // =========================================================
@@ -107,29 +118,7 @@
       if (emptyState) emptyState.hidden = true;
       const slice = filtered.slice(0, visibleLimit);
 
-      grid.innerHTML = slice
-        .map(
-          (item) => `
-        <article class="listing-card">
-          <div class="listing-card__media">
-            <img src="${item.image}" alt="${item.title}">
-          </div>
-          <div class="listing-card__body">
-            <div class="listing-card__meta">
-              <span class="listing-card__category">${item.category} · ${item.courseCode}</span>
-              <span class="badge badge-${item.mode}">${formatModeLabel(item.mode)}</span>
-            </div>
-            <h2 class="listing-card__title">${item.title}</h2>
-            <p class="listing-card__detail">${getExchangeSummary(item)}</p>
-            <p class="listing-card__sub">${item.subject} · ${item.condition}</p>
-            <div class="listing-card__footer">
-              <span class="badge badge-${item.status}">${formatStatusLabel(item.status)}</span>
-              <a class="btn btn-primary btn-sm" href="listing.php?id=${item.id}">View Details</a>
-            </div>
-          </div>
-        </article>`
-        )
-        .join('');
+      grid.innerHTML = slice.map((item) => renderListingCard(item, 'h2')).join('');
 
       if (loadMoreBtn) {
         loadMoreBtn.hidden = filtered.length <= visibleLimit;

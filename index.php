@@ -27,7 +27,7 @@
       <nav class="site-nav" aria-label="Primary navigation">
         <ul class="site-nav__links">
           <li><a class="site-nav__link" href="index.php" aria-current="page">Home</a></li>
-          <li><a class="site-nav__link" href="explore.php">Explore</a></li>
+          <li><a class="site-nav__link" href="#explore-preview">Explore</a></li>
           <li><a class="site-nav__link" href="#solution">Solution</a></li>
           <li><a class="site-nav__link" href="#how-it-works">How It Works</a></li>
         </ul>
@@ -49,7 +49,7 @@
     <div id="mobile-menu" class="mobile-menu" data-mobile-menu>
       <ul class="mobile-menu__links">
         <li><a class="mobile-menu__link" href="index.php">Home</a></li>
-        <li><a class="mobile-menu__link" href="explore.php">Explore</a></li>
+        <li><a class="mobile-menu__link" href="#explore-preview">Explore</a></li>
         <li><a class="mobile-menu__link" href="#solution">Solution</a></li>
         <li><a class="mobile-menu__link" href="#how-it-works">How It Works</a></li>
       </ul>
@@ -94,7 +94,7 @@
         <div id="explorePreviewGrid" class="listings-grid"></div>
 
         <div class="explore-preview__cta">
-          <a class="btn btn-primary btn-lg" href="explore.php">Explore More</a>
+          <a class="btn btn-outline btn-pill" href="explore.php">Explore All Resources →</a>
         </div>
       </div>
     </section>
@@ -109,7 +109,7 @@
 
           <div>
             <h2 class="solution-heading"><span class="solution-heading__brand">UniLoop</span> — The Solution</h2>
-            <p class="text-muted" style="font-size: 1.0625rem; margin-bottom: 24px;">UniLoop turns your campus into a shared academic library. Choose how you want to exchange study materials:</p>
+            <p class="text-muted" style="font-size: 1.0625rem; margin-bottom: 20px;">Choose how you want to exchange study materials on campus:</p>
 
             <div class="solution-tabs" role="tablist" aria-label="Exchange modes">
               <button class="solution-tab is-active" type="button" role="tab" aria-selected="true" data-solution-tab="sell">Buy &amp; Sell</button>
@@ -118,33 +118,81 @@
             </div>
 
             <div class="solution-panel" role="tabpanel" data-solution-panel="sell">
-              <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Buy &amp; Sell at fair student prices</h3>
-              <p class="text-muted" style="margin-bottom: 0;">Recover costs from finished modules and help incoming students save on textbooks and past papers.</p>
-              <ul class="solution-list">
-                <li><span class="solution-list__dot" aria-hidden="true"></span><span>Search by title, subject or course code</span></li>
-                <li><span class="solution-list__dot" aria-hidden="true"></span><span>Clear condition notes and transparent pricing</span></li>
-                <li><span class="solution-list__dot" aria-hidden="true"></span><span>Arrange a direct campus handover</span></li>
-              </ul>
+              <div class="solution-cards-grid">
+                <div class="solution-mini-card">
+                  <div class="solution-mini-card__circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  </div>
+                  <h3>Course Search</h3>
+                  <p>Filter by title or code</p>
+                </div>
+                <div class="solution-mini-card">
+                  <div class="solution-mini-card__circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                  </div>
+                  <h3>Fair Prices</h3>
+                  <p>Clear student rates</p>
+                </div>
+                <div class="solution-mini-card">
+                  <div class="solution-mini-card__circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+                  </div>
+                  <h3>Campus Meet</h3>
+                  <p>Direct student handover</p>
+                </div>
+              </div>
             </div>
 
             <div class="solution-panel" role="tabpanel" data-solution-panel="swap" hidden>
-              <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Swap resources for your next semester</h3>
-              <p class="text-muted" style="margin-bottom: 0;">Trade textbooks or bound lecture notes you have finished for materials you need this term.</p>
-              <ul class="solution-list">
-                <li><span class="solution-list__dot" aria-hidden="true"></span><span>State your preferred swap book or course</span></li>
-                <li><span class="solution-list__dot" aria-hidden="true"></span><span>Zero cash needed between students</span></li>
-                <li><span class="solution-list__dot" aria-hidden="true"></span><span>Accept or decline incoming swap requests</span></li>
-              </ul>
+              <div class="solution-cards-grid">
+                <div class="solution-mini-card">
+                  <div class="solution-mini-card__circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                  </div>
+                  <h3>Pick Your Trade</h3>
+                  <p>List the book you want</p>
+                </div>
+                <div class="solution-mini-card">
+                  <div class="solution-mini-card__circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg>
+                  </div>
+                  <h3>Zero Cash</h3>
+                  <p>Direct book-for-book swap</p>
+                </div>
+                <div class="solution-mini-card">
+                  <div class="solution-mini-card__circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <h3>Easy Approval</h3>
+                  <p>Accept or decline offers</p>
+                </div>
+              </div>
             </div>
 
             <div class="solution-panel" role="tabpanel" data-solution-panel="borrow" hidden>
-              <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Borrow lab kits and manuals short-term</h3>
-              <p class="text-muted" style="margin-bottom: 0;">Lend or borrow lab manuals, calculators and drawing kits with a clear expected return date.</p>
-              <ul class="solution-list">
-                <li><span class="solution-list__dot" aria-hidden="true"></span><span>Set an expected return date upfront</span></li>
-                <li><span class="solution-list__dot" aria-hidden="true"></span><span>Keep useful equipment circulating on campus</span></li>
-                <li><span class="solution-list__dot" aria-hidden="true"></span><span>Track your requests in your dashboard</span></li>
-              </ul>
+              <div class="solution-cards-grid">
+                <div class="solution-mini-card">
+                  <div class="solution-mini-card__circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  </div>
+                  <h3>Return Dates</h3>
+                  <p>Clear borrow timeline</p>
+                </div>
+                <div class="solution-mini-card">
+                  <div class="solution-mini-card__circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                  </div>
+                  <h3>Free to Share</h3>
+                  <p>Lab kits &amp; manuals</p>
+                </div>
+                <div class="solution-mini-card">
+                  <div class="solution-mini-card__circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  </div>
+                  <h3>Track Status</h3>
+                  <p>Manage in your dashboard</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -157,48 +205,54 @@
         <div class="section-intro section-intro--center">
           <span class="eyebrow">Simple Process</span>
           <h2>How UniLoop Works</h2>
-          <p class="text-muted">Three straightforward steps to find, request and exchange academic resources on campus.</p>
+          <p class="text-muted">Three quick steps from finding a resource to campus handover.</p>
         </div>
 
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-card__icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
+        <div class="how-flow">
+          <article class="how-step">
+            <div class="how-step__node">
+              <div class="how-step__circle" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <span class="how-step__badge">1</span>
             </div>
-            <div class="step-card__num">Step 1 — Discover</div>
-            <h3>Find what you need.</h3>
-            <p>Search resources shared by students using titles, subjects, course codes, categories and exchange modes.</p>
+            <h3>Discover</h3>
+            <p>Search by course, title or mode.</p>
           </article>
 
-          <article class="step-card">
-            <div class="step-card__icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <article class="how-step">
+            <div class="how-step__node">
+              <div class="how-step__circle" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <span class="how-step__badge">2</span>
             </div>
-            <div class="step-card__num">Step 2 — Connect</div>
-            <h3>Connect with students.</h3>
-            <p>Review the resource condition and exchange details, then send a request to the student offering it.</p>
+            <h3>Connect</h3>
+            <p>Send a request to the student owner.</p>
           </article>
 
-          <article class="step-card">
-            <div class="step-card__icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="17 1 21 5 17 9"></polyline>
-                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-                <polyline points="7 23 3 19 7 15"></polyline>
-                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-              </svg>
+          <article class="how-step">
+            <div class="how-step__node">
+              <div class="how-step__circle" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+              </div>
+              <span class="how-step__badge">3</span>
             </div>
-            <div class="step-card__num">Step 3 — Exchange</div>
-            <h3>Buy, swap or borrow.</h3>
-            <p>Once accepted, arrange a convenient campus handover directly with your fellow student.</p>
+            <h3>Exchange</h3>
+            <p>Meet on campus to buy, swap or borrow.</p>
           </article>
         </div>
       </div>

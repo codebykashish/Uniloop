@@ -124,4 +124,407 @@
       if (descInput) descInput.value = 'Complete hardcover edition used for Data Structures & Algorithms. Clean spine, minor pencil annotations.';
     }
   }
+
+  // =========================================================
+  // STUDENT MY LISTINGS CARDS + ADD/EDIT POPUP MODAL
+  // =========================================================
+  const studentGrid = document.getElementById('studentListingsGrid');
+  const modalForm = document.getElementById('studentListingModalForm');
+  const openAddBtn = document.getElementById('openAddListingModalBtn');
+
+  if (studentGrid && modalForm) {
+    let myListings = [
+      {
+        id: 1,
+        title: 'Web Engineering Notes & Cheat Sheets',
+        category: 'Lecture Notes',
+        mode: 'sell',
+        price: 'LKR 900',
+        isFree: false,
+        swapPreference: '',
+        expectedReturn: '',
+        subject: 'Software Engineering',
+        courseCode: 'SE2020',
+        conditionRating: 5,
+        condition: 'Like New',
+        description: 'Clean printed lecture notes and exam cheat sheets.',
+        image: '../assets/images/feature-resources.jpg',
+        status: 'available'
+      },
+      {
+        id: 2,
+        title: 'Discrete Mathematics Textbook',
+        category: 'Textbooks',
+        mode: 'swap',
+        price: '',
+        isFree: false,
+        swapPreference: 'Swap for OS Textbook',
+        expectedReturn: '',
+        subject: 'Mathematics',
+        courseCode: 'MA1040',
+        conditionRating: 4,
+        condition: 'Very Good',
+        description: 'Complete hardcover textbook, minimal highlighting.',
+        image: '../assets/images/feature-community.jpg',
+        status: 'reserved'
+      },
+      {
+        id: 3,
+        title: 'Physics Lab Kit',
+        category: 'Lab Manuals',
+        mode: 'borrow',
+        price: '',
+        isFree: true,
+        swapPreference: '',
+        expectedReturn: '2027-04-15',
+        subject: 'Physics',
+        courseCode: 'PH1012',
+        conditionRating: 4,
+        condition: 'Very Good',
+        description: 'Lab manual and safety kit available to borrow this semester.',
+        image: '../assets/images/feature-exchange.jpg',
+        status: 'completed'
+      },
+      {
+        id: 4,
+        title: 'First-Year Calculus Past Papers',
+        category: 'Past Papers',
+        mode: 'sell',
+        price: 'Free',
+        isFree: true,
+        swapPreference: '',
+        expectedReturn: '',
+        subject: 'Mathematics',
+        courseCode: 'MA1001',
+        conditionRating: 3,
+        condition: 'Good',
+        description: 'Printed pack of past papers with worked solutions.',
+        image: '../assets/images/feature-resources.jpg',
+        status: 'available'
+      }
+    ];
+
+    const modalTitleEl = document.getElementById('studentListingModalTitle');
+    const idInput = document.getElementById('modalListingId');
+    const titleInput = document.getElementById('modalListingTitle');
+    const catSelect = document.getElementById('modalListingCategory');
+    const modeSelect = document.getElementById('modalListingMode');
+    const sellGroup = document.getElementById('modalFieldSell');
+    const swapGroup = document.getElementById('modalFieldSwap');
+    const borrowGroup = document.getElementById('modalFieldBorrow');
+    const priceInput = document.getElementById('modalListingPrice');
+    const freeCheckbox = document.getElementById('modalListingFree');
+    const swapInput = document.getElementById('modalListingSwapPref');
+    const borrowInput = document.getElementById('modalListingBorrowDate');
+    const subjectInput = document.getElementById('modalListingSubject');
+    const courseInput = document.getElementById('modalListingCourse');
+    const ratingInput = document.getElementById('modalListingRating');
+    const conditionLabelInput = document.getElementById('modalListingConditionLabel');
+    const ratingStatusEl = document.getElementById('modalRatingStatus');
+    const ratingPills = modalForm.querySelectorAll('.linear-scale__btn');
+    const imageInput = document.getElementById('modalListingImage');
+    const imagePreview = document.getElementById('modalListingImagePreview');
+    const imageHint = document.getElementById('modalListingImageHint');
+    const descInput = document.getElementById('modalListingDescription');
+
+    let uploadedImageDataUrl = '';
+
+    function formatMode(mode) {
+      if (mode === 'sell') return 'Sell';
+      if (mode === 'swap') return 'Swap';
+      if (mode === 'borrow') return 'Borrow · Free';
+      return mode;
+    }
+
+    function formatExchange(item) {
+      if (item.mode === 'sell') {
+        return item.isFree || item.price === 'Free' ? 'Free (LKR 0)' : (item.price || 'Price on request');
+      }
+      if (item.mode === 'swap') {
+        return item.swapPreference || 'Open to swap';
+      }
+      if (item.mode === 'borrow') {
+        return item.expectedReturn ? `Free to Borrow · Return by ${item.expectedReturn}` : 'Free to Borrow';
+      }
+      return '';
+    }
+
+    function setModalError(input, msg) {
+      if (!input) return;
+      const group = input.closest('.form-group');
+      const err = group ? group.querySelector('.form-error') : null;
+      if (msg) {
+        input.classList.add('is-invalid');
+        if (err) err.textContent = msg;
+      } else {
+        input.classList.remove('is-invalid');
+        if (err) err.textContent = '';
+      }
+    }
+
+    function syncModalMode() {
+      const mode = modeSelect.value;
+      sellGroup.hidden = mode !== 'sell';
+      swapGroup.hidden = mode !== 'swap';
+      borrowGroup.hidden = mode !== 'borrow';
+    }
+
+    function selectRating(val) {
+      ratingPills.forEach((pill) => {
+        const match = pill.getAttribute('data-rating-value') === String(val);
+        pill.classList.toggle('is-selected', match);
+        if (match) {
+          const ratingVal = pill.getAttribute('data-rating-value');
+          const ratingLabel = pill.getAttribute('data-rating-label');
+          ratingInput.value = ratingVal;
+          conditionLabelInput.value = ratingLabel;
+          if (ratingStatusEl) {
+            ratingStatusEl.textContent = `Selected: ${ratingVal} / 5 — ${ratingLabel}`;
+          }
+        }
+      });
+    }
+
+    ratingPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        selectRating(pill.getAttribute('data-rating-value'));
+      });
+    });
+
+    modeSelect.addEventListener('change', syncModalMode);
+
+    freeCheckbox.addEventListener('change', () => {
+      priceInput.disabled = freeCheckbox.checked;
+      if (freeCheckbox.checked) {
+        priceInput.value = '0';
+        setModalError(priceInput, '');
+      } else if (priceInput.value === '0') {
+        priceInput.value = '';
+      }
+    });
+
+    imageInput.addEventListener('change', () => {
+      const file = imageInput.files && imageInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        uploadedImageDataUrl = ev.target.result;
+        imagePreview.src = uploadedImageDataUrl;
+        imagePreview.hidden = false;
+        imageHint.textContent = `Preview ready (${file.name}).`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function openListingModal(item, triggerEl) {
+      modalForm.reset();
+      [titleInput, catSelect, priceInput, swapInput, borrowInput, descInput].forEach((el) => setModalError(el, ''));
+      uploadedImageDataUrl = '';
+      imagePreview.hidden = true;
+      imagePreview.src = '';
+      imageHint.textContent = 'Select an image to preview on your listing card.';
+      priceInput.disabled = false;
+
+      if (item) {
+        modalTitleEl.textContent = 'Edit Listing';
+        idInput.value = String(item.id);
+        titleInput.value = item.title;
+        catSelect.value = item.category;
+        modeSelect.value = item.mode;
+        freeCheckbox.checked = Boolean(item.isFree);
+        priceInput.disabled = Boolean(item.isFree);
+        priceInput.value = item.isFree ? '0' : (item.price ? item.price.replace(/[^0-9]/g, '') : '');
+        swapInput.value = item.swapPreference || '';
+        borrowInput.value = item.expectedReturn || '';
+        subjectInput.value = item.subject || '';
+        courseInput.value = item.courseCode || '';
+        descInput.value = item.description || '';
+        selectRating(item.conditionRating || 4);
+        if (item.image) {
+          imagePreview.src = item.image;
+          imagePreview.hidden = false;
+          imageHint.textContent = 'Current listing image.';
+        }
+      } else {
+        modalTitleEl.textContent = 'Add New Listing';
+        idInput.value = '';
+        modeSelect.value = 'sell';
+        selectRating(5);
+      }
+
+      syncModalMode();
+      if (window.openUniLoopModal) {
+        window.openUniLoopModal('studentListingModal', triggerEl);
+      }
+    }
+
+    function renderStudentCards() {
+      const cardsHtml = myListings
+        .map((item) => {
+          const statusLabel = item.status.charAt(0).toUpperCase() + item.status.slice(1);
+          const courseMeta = item.courseCode ? `${item.category} · ${item.courseCode}` : item.category;
+          const subjectPart = item.subject ? `${item.subject} · ` : '';
+          return `
+            <article class="listing-card" data-student-listing-id="${item.id}">
+              <div class="listing-card__media">
+                <img src="${item.image}" alt="${item.title}">
+                <span class="badge badge-${item.mode} listing-card__mode-badge">${formatMode(item.mode)}</span>
+              </div>
+              <div class="listing-card__body">
+                <div class="listing-card__meta">
+                  <span class="listing-card__category">${courseMeta}</span>
+                </div>
+                <h2 class="listing-card__title">${item.title}</h2>
+                <div class="listing-card__exchange">${formatExchange(item)}</div>
+                <p class="listing-card__sub">${subjectPart}★ ${item.conditionRating}/5 · ${item.condition}</p>
+                <div class="listing-card__footer">
+                  <span class="badge badge-${item.status}" data-status-badge>${statusLabel}</span>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-outline btn-sm" type="button" data-edit-student-listing="${item.id}">Edit</button>
+                    <button class="btn btn-danger btn-sm" type="button" data-remove-student-listing="${item.id}">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </article>`;
+        })
+        .join('');
+
+      const addCardHtml = `
+        <button type="button" class="listing-card listing-card--add" id="addListingCardTrigger">
+          <span class="listing-card--add__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </span>
+          <strong style="font-size: 1.0625rem; color: var(--color-navy); margin-bottom: 4px;">Add New Listing</strong>
+          <span class="text-muted" style="font-size: 0.875rem;">Post a book or notes with image, condition rating and price</span>
+        </button>`;
+
+      studentGrid.innerHTML = cardsHtml + addCardHtml;
+    }
+
+    if (openAddBtn) {
+      openAddBtn.addEventListener('click', () => openListingModal(null, openAddBtn));
+    }
+
+    studentGrid.addEventListener('click', (e) => {
+      const addCard = e.target.closest('#addListingCardTrigger');
+      if (addCard) {
+        openListingModal(null, addCard);
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-edit-student-listing]');
+      if (editBtn) {
+        const id = Number(editBtn.getAttribute('data-edit-student-listing'));
+        const item = myListings.find((l) => l.id === id);
+        if (item) openListingModal(item, editBtn);
+        return;
+      }
+
+      const removeBtn = e.target.closest('[data-remove-student-listing]');
+      if (removeBtn) {
+        const id = Number(removeBtn.getAttribute('data-remove-student-listing'));
+        const item = myListings.find((l) => l.id === id);
+        if (item) {
+          item.status = 'removed';
+          renderStudentCards();
+          if (window.UniLoopToast) window.UniLoopToast('Listing marked Removed.', 'info');
+        }
+      }
+    });
+
+    modalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      if (!titleInput.value.trim()) {
+        setModalError(titleInput, 'Please enter a book or resource title.');
+        valid = false;
+      } else {
+        setModalError(titleInput, '');
+      }
+
+      if (!catSelect.value) {
+        setModalError(catSelect, 'Please select a category.');
+        valid = false;
+      } else {
+        setModalError(catSelect, '');
+      }
+
+      const mode = modeSelect.value;
+      if (mode === 'sell' && !freeCheckbox.checked) {
+        if (!priceInput.value || Number(priceInput.value) <= 0) {
+          setModalError(priceInput, 'Enter a valid price or check Free.');
+          valid = false;
+        } else {
+          setModalError(priceInput, '');
+        }
+      } else {
+        setModalError(priceInput, '');
+      }
+
+      if (mode === 'swap' && !swapInput.value.trim()) {
+        setModalError(swapInput, 'Describe what you want to swap for.');
+        valid = false;
+      } else {
+        setModalError(swapInput, '');
+      }
+
+      if (mode === 'borrow' && !borrowInput.value) {
+        setModalError(borrowInput, 'Select an expected return date.');
+        valid = false;
+      } else {
+        setModalError(borrowInput, '');
+      }
+
+      if (!descInput.value.trim()) {
+        setModalError(descInput, 'Please enter a short description.');
+        valid = false;
+      } else {
+        setModalError(descInput, '');
+      }
+
+      if (!valid) return;
+
+      const editId = idInput.value ? Number(idInput.value) : null;
+      const existing = editId ? myListings.find((l) => l.id === editId) : null;
+      const formattedPrice = freeCheckbox.checked
+        ? 'Free'
+        : (priceInput.value ? `LKR ${Number(priceInput.value).toLocaleString()}` : '');
+
+      const payload = {
+        id: existing ? existing.id : Date.now(),
+        title: titleInput.value.trim(),
+        category: catSelect.value,
+        mode,
+        price: mode === 'sell' ? formattedPrice : '',
+        isFree: mode === 'borrow' || (mode === 'sell' && freeCheckbox.checked),
+        swapPreference: mode === 'swap' ? swapInput.value.trim() : '',
+        expectedReturn: mode === 'borrow' ? borrowInput.value : '',
+        subject: subjectInput.value.trim(),
+        courseCode: courseInput.value.trim().toUpperCase(),
+        conditionRating: Number(ratingInput.value) || 5,
+        condition: conditionLabelInput.value || 'Like New',
+        description: descInput.value.trim(),
+        image: uploadedImageDataUrl || (existing ? existing.image : '../assets/images/feature-resources.jpg'),
+        status: 'available'
+      };
+
+      if (existing) {
+        Object.assign(existing, payload);
+      } else {
+        myListings.unshift(payload);
+      }
+
+      renderStudentCards();
+      if (window.closeUniLoopModal) window.closeUniLoopModal('studentListingModal');
+      if (window.UniLoopToast) {
+        window.UniLoopToast(existing ? 'Listing updated.' : 'New listing added!', 'success');
+      }
+    });
+
+    renderStudentCards();
+  }
 })();

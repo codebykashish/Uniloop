@@ -203,8 +203,8 @@
     const swapGroup = document.getElementById('fieldSwapPref');
     const borrowGroup = document.getElementById('fieldBorrowReturn');
     const imageInput = document.getElementById('listingImage');
-    constImg = document.getElementById('listingImagePreview');
-    constHint = document.getElementById('listingImageHint');
+    const previewImg = document.getElementById('listingImagePreview');
+    const previewHint = document.getElementById('listingImageHint');
 
     function syncModeFields() {
       if (!modeSelect) return;
@@ -219,15 +219,15 @@
       syncModeFields();
     }
 
-    if (imageInput &&Img) {
+    if (imageInput && previewImg) {
       imageInput.addEventListener('change', () => {
         const file = imageInput.files && imageInput.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
-         Img.src = ev.target.result;
-         Img.hidden = false;
-          if (previewHint)Hint.textContent = `Local only (${file.name}). No file is uploaded in D2.`;
+          previewImg.src = ev.target.result;
+          previewImg.hidden = false;
+          if (previewHint) previewHint.textContent = `Local only (${file.name}). No file is uploaded in D2.`;
         };
         reader.readAsDataURL(file);
       });

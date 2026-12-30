@@ -90,7 +90,8 @@
     );
   }
 
-  .steps-grid,
+  .how-flow,
+  .solution-cards-grid,
   .listings-grid,
   .filter-bar,
   .site-footer__grid,
@@ -98,6 +99,10 @@
   .spec-list,
   .stats-grid {
     grid-template-columns: 1fr;
+  }
+
+  .how-flow::before {
+    display: none;
   }
 
   .site-footer__grid {
