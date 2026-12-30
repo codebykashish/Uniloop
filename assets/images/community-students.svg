@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" fill="none">
+  <!-- Soft Floor Shadow -->
+  <ellipse cx="380" cy="368" rx="330" ry="16" fill="#DDD6FE" opacity="0.7"/>
+
+  <!-- Student 1 -->
+  <g transform="translate(46 95)">
+    <ellipse cx="52" cy="48" rx="24" ry="28" fill="#5B3A29"/>
+    <circle cx="52" cy="52" r="20" fill="#D99B72"/>
+    <path d="M22 104C22 86 35 76 52 76C69 76 82 86 82 104V185H22V104Z" fill="#EFE4DC"/>
+    <rect x="28" y="185" width="20" height="82" rx="6" fill="#475569"/>
+    <rect x="56" y="185" width="20" height="82" rx="6" fill="#475569"/>
+    <rect x="14" y="116" width="32" height="42" rx="4" fill="#FBBF24"/>
+  </g>
+
+  <!-- Student 2 -->
+  <g transform="translate(132 76)">
+    <circle cx="54" cy="42" r="23" fill="#27272A"/>
+    <circle cx="54" cy="48" r="20" fill="#C6865C"/>
+    <circle cx="46" cy="48" r="6" stroke="#18181B" stroke-width="2" fill="none"/>
+    <circle cx="62" cy="48" r="6" stroke="#18181B" stroke-width="2" fill="none"/>
+    <path d="M20 98C20 80 35 70 54 70C73 70 88 80 88 98V195H20V98Z" fill="#6366F1"/>
+    <rect x="28" y="195" width="22" height="90" rx="6" fill="#E2E8F0"/>
+    <rect x="58" y="195" width="22" height="90" rx="6" fill="#E2E8F0"/>
+  </g>
+
+  <!-- Student 3 -->
+  <g transform="translate(226 100)">
+    <path d="M28 50C28 24 44 16 56 16C68 16 84 24 84 50V85H28V50Z" fill="#92400E"/>
+    <circle cx="56" cy="48" r="20" fill="#F3C19D"/>
+    <path d="M24 98C24 80 38 72 56 72C74 72 88 80 88 98V178H24V98Z" fill="#29283A"/>
+    <rect x="30" y="178" width="22" height="84" rx="6" fill="#334155"/>
+    <rect x="60" y="178" width="22" height="84" rx="6" fill="#334155"/>
+    <rect x="40" y="114" width="34" height="40" rx="4" fill="#F9A8D4"/>
+  </g>
+
+  <!-- Student 4 (Center) -->
+  <g transform="translate(324 68)">
+    <path d="M32 32C32 16 44 8 58 8C72 8 84 16 84 32H32Z" fill="#EA580C"/>
+    <circle cx="58" cy="48" r="21" fill="#F7D0B5"/>
+    <path d="M22 104C22 84 38 74 58 74C78 74 94 84 94 104V205H22V104Z" fill="#93C5FD"/>
+    <rect x="42" y="90" width="32" height="115" fill="#FFFFFF"/>
+    <rect x="30" y="205" width="24" height="90" rx="6" fill="#1E293B"/>
+    <rect x="62" y="205" width="24" height="90" rx="6" fill="#1E293B"/>
+  </g>
+
+  <!-- Student 5 -->
+  <g transform="translate(428 96)">
+    <circle cx="52" cy="40" r="22" fill="#451A03"/>
+    <circle cx="52" cy="48" r="20" fill="#A1623B"/>
+    <path d="M22 98C22 80 36 72 52 72C68 72 82 80 82 98V182H22V98Z" fill="#FDBA74"/>
+    <rect x="28" y="182" width="20" height="86" rx="6" fill="#1E293B"/>
+    <rect x="56" y="182" width="20" height="86" rx="6" fill="#1E293B"/>
+  </g>
+
+  <!-- Student 6 -->
+  <g transform="translate(520 92)">
+    <path d="M24 52C24 24 40 16 54 16C68 16 84 24 84 52V78H24V52Z" fill="#D97706"/>
+    <circle cx="54" cy="48" r="20" fill="#F3C19D"/>
+    <path d="M22 98C22 80 36 72 54 72C72 72 86 80 86 98V170H22V98Z" fill="#FED7AA"/>
+    <path d="M24 170H84L90 270H18L24 170Z" fill="#4D7C5B"/>
+    <rect x="38" y="106" width="32" height="40" rx="4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Student 7 -->
+  <g transform="translate(612 88)">
+    <circle cx="54" cy="24" r="14" fill="#18181B"/>
+    <circle cx="54" cy="48" r="20" fill="#8D5524"/>
+    <path d="M22 98C22 80 36 72 54 72C72 72 86 80 86 98V184H22V98Z" fill="#27272A"/>
+    <rect x="28" y="184" width="22" height="90" rx="6" fill="#60A5FA"/>
+    <rect x="58" y="184" width="22" height="90" rx="6" fill="#60A5FA"/>
+  </g>
+</svg>

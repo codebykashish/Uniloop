@@ -1,0 +1,70 @@
+/* UniLoop Design Tokens — Source of truth: design.md + User Refinements */
+:root {
+  /* Brand & Surface Palette */
+  --color-navy: #171B35;
+  --color-navy-deep: #0F1328;
+  --color-navy-soft: #22274A;
+  --color-purple: #7055E8;
+  --color-purple-hover: #5D42D6;
+  --color-purple-active: #4E35C2;
+  --color-amber: #F59E0B;
+  --color-lavender: #F0EDFF;
+  --color-lavender-soft: #F7F5FF;
+  --color-shell-bg: #EAEAF4;
+  --color-warm-white: #FCFBFF;
+  --color-white: #FFFFFF;
+  --color-charcoal: #29283A;
+  --color-muted: #77758A;
+  --color-border: #E8E6F1;
+  --color-mint: #BCEBD9;
+
+  /* Semantic Status Colors (paired with text in badges) */
+  --color-success-bg: #E7F7F0;
+  --color-success-text: #146C43;
+  --color-warning-bg: #FFF4E5;
+  --color-warning-text: #995400;
+  --color-danger-bg: #FDECEC;
+  --color-danger-text: #B42318;
+  --color-info-bg: #F0EDFF;
+  --color-info-text: #5138C7;
+  --color-neutral-bg: #F2F1F7;
+  --color-neutral-text: #525066;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing Rhythm (4px / 8px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 18px;
+  --radius-banner: 22px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(23, 27, 53, 0.04);
+  --shadow-md: 0 8px 24px rgba(23, 27, 53, 0.08);
+  --shadow-lg: 0 16px 40px rgba(23, 27, 53, 0.12);
+  --shadow-sidebar-glow: 0 0 0 1px rgba(139, 120, 246, 0.45), 0 12px 32px rgba(23, 27, 53, 0.22), 0 0 22px rgba(112, 85, 232, 0.18);
+
+  /* Layout */
+  --container-max: 1240px;
+  --header-height: 76px;
+  --sidebar-width: 260px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms ease;
+}

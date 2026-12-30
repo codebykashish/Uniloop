@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800" fill="none">
+  <defs>
+    <radialGradient id="aura" cx="72%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#293568" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#141836" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0D1025" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="800" fill="#0D1025"/>
+  <rect width="1440" height="800" fill="url(#aura)"/>
+
+  <!-- Floating Books & Notes (Right Side) -->
+  <g transform="translate(760 110) rotate(-18)">
+    <rect width="92" height="118" rx="8" fill="#E05D44"/>
+    <rect x="10" y="10" width="72" height="98" rx="4" fill="#F57A62" opacity="0.45"/>
+    <rect x="0" y="0" width="14" height="118" rx="4" fill="#A93A26"/>
+  </g>
+  <g transform="translate(1050 72) rotate(14)">
+    <rect width="84" height="108" rx="8" fill="#3B82F6"/>
+    <rect x="12" y="14" width="60" height="12" rx="3" fill="#BFDBFE" opacity="0.7"/>
+    <rect x="0" y="0" width="12" height="108" rx="4" fill="#1D4ED8"/>
+  </g>
+  <g transform="translate(1235 190) rotate(22)">
+    <rect width="86" height="110" rx="8" fill="#F59E0B"/>
+    <rect x="14" y="16" width="56" height="10" rx="3" fill="#FEF3C7" opacity="0.8"/>
+    <rect x="0" y="0" width="12" height="110" rx="4" fill="#B45309"/>
+  </g>
+  <g transform="translate(705 390) rotate(-25)">
+    <rect width="78" height="98" rx="8" fill="#10B981"/>
+    <rect x="0" y="0" width="12" height="98" rx="4" fill="#047857"/>
+  </g>
+  <g transform="translate(1275 430) rotate(-12)">
+    <rect width="92" height="116" rx="8" fill="#7055E8"/>
+    <rect x="16" y="18" width="60" height="12" rx="4" fill="#DDD6FE" opacity="0.7"/>
+    <rect x="0" y="0" width="14" height="116" rx="4" fill="#4C32B8"/>
+  </g>
+  <!-- Open Floating Notebook -->
+  <g transform="translate(930 190) rotate(-6)">
+    <path d="M0 12C0 5 6 0 13 0H58V92H13C6 92 0 87 0 80V12Z" fill="#F8FAFC"/>
+    <path d="M58 0H103C110 0 116 5 116 12V80C116 87 110 92 103 92H58V0Z" fill="#E2E8F0"/>
+    <line x1="58" y1="0" x2="58" y2="92" stroke="#94A3B8" stroke-width="2"/>
+  </g>
+
+  <!-- Student 1 (Left of Pair) -->
+  <g transform="translate(790 255)">
+    <!-- Hair Back -->
+    <ellipse cx="105" cy="110" rx="68" ry="82" fill="#15172B"/>
+    <!-- Body / Sweater -->
+    <path d="M35 280C35 225 65 205 105 205C145 205 175 225 175 280V445H35V280Z" fill="#C2412D"/>
+    <!-- Neck & Face -->
+    <rect x="92" y="170" width="26" height="40" rx="12" fill="#E5A97C"/>
+    <ellipse cx="105" cy="122" rx="44" ry="52" fill="#EEB88F"/>
+    <!-- Hair Bangs -->
+    <path d="M58 106C62 66 95 54 128 66C148 74 154 96 150 112C136 90 114 84 96 86C78 88 66 98 58 106Z" fill="#15172B"/>
+    <!-- Expressive Eyes & Mouth -->
+    <circle cx="88" cy="118" r="5" fill="#171B35"/>
+    <circle cx="122" cy="118" r="5" fill="#171B35"/>
+    <path d="M80 105C86 100 94 100 98 104" stroke="#171B35" stroke-width="3" stroke-linecap="round"/>
+    <path d="M112 104C116 100 124 100 130 105" stroke="#171B35" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="105" cy="146" rx="10" ry="12" fill="#7F1D1D"/>
+    <!-- Hands on cheeks -->
+    <path d="M38 265L60 155" stroke="#C2412D" stroke-width="26" stroke-linecap="round"/>
+    <path d="M172 265L150 155" stroke="#C2412D" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="62" cy="144" r="14" fill="#EEB88F"/>
+    <circle cx="148" cy="144" r="14" fill="#EEB88F"/>
+  </g>
+
+  <!-- Student 2 (Right of Pair) -->
+  <g transform="translate(1030 275)">
+    <!-- Body / Navy Tee -->
+    <path d="M35 265C35 215 68 195 112 195C156 195 188 215 188 265V425H35V265Z" fill="#1E3A8A"/>
+    <!-- Neck & Face -->
+    <rect x="98" y="162" width="26" height="38" rx="12" fill="#E0A174"/>
+    <ellipse cx="111" cy="118" rx="43" ry="50" fill="#EAB288"/>
+    <!-- Hair -->
+    <path d="M66 102C68 64 98 52 132 62C152 68 160 92 154 112C142 94 126 88 106 90C88 92 74 96 66 102Z" fill="#111322"/>
+    <!-- Closed Eyes & Concerned Brow -->
+    <path d="M84 116C90 121 98 121 103 116" stroke="#171B35" stroke-width="3" stroke-linecap="round"/>
+    <path d="M119 116C124 121 132 121 138 116" stroke="#171B35" stroke-width="3" stroke-linecap="round"/>
+    <path d="M98 144C105 140 117 140 124 144" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>
+    <!-- Crossed Arms -->
+    <rect x="44" y="255" width="136" height="44" rx="22" fill="#EAB288"/>
+    <rect x="52" y="255" width="120" height="44" rx="22" fill="#1D4ED8" opacity="0.25"/>
+  </g>
+</svg>
