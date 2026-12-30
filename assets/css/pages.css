@@ -563,23 +563,28 @@
 
 .auth-visual {
   position: relative;
-  background: linear-gradient(155deg, var(--color-navy) 0%, var(--color-navy-deep) 100%);
+  background: radial-gradient(circle at 75% 20%, rgba(112, 85, 232, 0.28) 0%, transparent 55%),
+    linear-gradient(155deg, var(--color-navy) 0%, var(--color-navy-deep) 100%);
   color: var(--color-white);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: var(--space-12);
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-10);
   overflow: hidden;
+  text-align: center;
 }
 
 .auth-visual img {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 460px;
-  margin: auto;
+  max-width: 440px;
+  height: auto;
   border-radius: var(--radius-card);
-  opacity: 0.96;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .auth-visual__caption {
@@ -590,7 +595,8 @@
 
 .auth-visual__caption h2 {
   color: var(--color-white);
-  font-size: 1.875rem;
+  font-size: 1.75rem;
+  margin-bottom: var(--space-3);
 }
 
 .auth-links {
@@ -608,7 +614,7 @@
 .dash-action-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .dash-action-card {
@@ -618,29 +624,31 @@
   justify-content: center;
   text-align: center;
   background: var(--color-white);
-  border: 1px solid var(--color-border);
+  border: 1.5px solid #DCD7F3;
   border-radius: var(--radius-card);
   padding: var(--space-6) var(--space-4);
-  min-height: 170px;
+  min-height: 176px;
   color: var(--color-navy);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(23, 27, 53, 0.06);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .dash-action-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: var(--color-purple);
-  box-shadow: var(--shadow-md);
+  background: #FAF8FF;
+  box-shadow: 0 10px 26px rgba(112, 85, 232, 0.14);
   color: var(--color-navy);
 }
 
 .dash-action-card--add {
-  border: 2px dashed #CFC8F2;
+  border: 2px dashed var(--color-purple);
+  background: #F9F7FF;
 }
 
 .dash-action-card--add:hover {
-  background: #FAF8FF;
-  border-color: var(--color-purple);
+  background: var(--color-lavender);
+  border-color: var(--color-purple-hover);
 }
 
 .dash-action-card__circle {

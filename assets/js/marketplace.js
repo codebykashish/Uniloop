@@ -42,6 +42,11 @@
           </button>`
       : '';
 
+    const detailModalEl = document.getElementById('listingDetailModal');
+    const detailBtnHtml = detailModalEl
+      ? `<button type="button" class="btn btn-primary btn-sm" data-card-detail="${item.id}">View Details</button>`
+      : `<a class="btn btn-primary btn-sm" href="${base}listing.php?id=${item.id}">View Details</a>`;
+
     const footerHtml = options.showActions
       ? `<div class="listing-card__footer">
             <button type="button" class="card-report-btn" data-card-report="${item.id}" aria-label="Report ${item.title}">
@@ -51,7 +56,7 @@
               </svg>
               Report
             </button>
-            <a class="btn btn-primary btn-sm" href="${base}listing.php?id=${item.id}">View Details</a>
+            ${detailBtnHtml}
           </div>`
       : '';
     return `
@@ -85,6 +90,184 @@
   }
 
   // =========================================================
+  // SHARED CARD POPUP HANDLERS (DETAIL + REPORT + SAVE)
+  // =========================================================
+  let activeModalItem = null;
+  const detailModal = document.getElementById('listingDetailModal');
+  const reportModal = document.getElementById('cardReportModal');
+  const reportTargetEl = document.getElementById('cardReportTarget');
+  const reportForm = document.getElementById('cardReportForm');
+  const reportReasonEl = document.getElementById('cardReportReason');
+
+  function syncCardSaveButtons(id) {
+    const isSaved = savedIds.has(id);
+    document.querySelectorAll(`[data-card-save="${id}"]`).forEach((btn) => {
+      btn.classList.toggle('is-saved', isSaved);
+      btn.setAttribute('aria-pressed', String(isSaved));
+      btn.setAttribute('aria-label', isSaved ? 'Remove from saved' : 'Save listing');
+    });
+  }
+
+  function openReportPopup(item, triggerEl) {
+    if (!item) return;
+    if (reportModal) {
+      if (reportTargetEl) reportTargetEl.textContent = `Reporting: ${item.title}`;
+      if (window.openUniLoopModal) window.openUniLoopModal('cardReportModal', triggerEl);
+    }
+  }
+
+  function openDetailPopup(item, basePath, triggerEl) {
+    if (!item || !detailModal) return;
+    activeModalItem = item;
+
+    const imgEl = document.getElementById('detailModalImage');
+    const titleEl = document.getElementById('detailModalTitle');
+    const modeEl = document.getElementById('detailModalModeBadge');
+    const statusEl = document.getElementById('detailModalStatusBadge');
+    const exchangeEl = document.getElementById('detailModalExchange');
+    const descEl = document.getElementById('detailModalDescription');
+    const catEl = document.getElementById('detailModalCategory');
+    const subEl = document.getElementById('detailModalSubject');
+    const courseEl = document.getElementById('detailModalCourse');
+    const condEl = document.getElementById('detailModalCondition');
+    const ownerEl = document.getElementById('detailModalOwner');
+    const ownerAvatarEl = document.getElementById('detailModalOwnerAvatar');
+    const saveBtn = document.getElementById('detailModalSaveBtn');
+    const reqForm = document.getElementById('detailModalRequestForm');
+
+    if (imgEl) {
+      imgEl.src = `${basePath}${item.image}`;
+      imgEl.alt = item.title;
+    }
+    if (titleEl) titleEl.textContent = item.title;
+    if (modeEl) {
+      modeEl.textContent = formatModeLabel(item.mode);
+      modeEl.className = `badge badge-${item.mode}`;
+    }
+    if (statusEl) {
+      statusEl.textContent = formatStatusLabel(item.status);
+      statusEl.className = `badge badge-${item.status}`;
+    }
+    if (exchangeEl) exchangeEl.textContent = getExchangeSummary(item);
+    if (descEl) descEl.textContent = item.description;
+    if (catEl) catEl.textContent = item.category;
+    if (subEl) subEl.textContent = item.subject;
+    if (courseEl) courseEl.textContent = item.courseCode;
+    if (condEl) condEl.textContent = item.conditionRating ? `★ ${item.conditionRating}/5 · ${item.condition}` : item.condition;
+    if (ownerEl) ownerEl.textContent = item.ownerDisplayName;
+    if (ownerAvatarEl) ownerAvatarEl.textContent = item.ownerDisplayName.charAt(0).toUpperCase();
+    if (saveBtn) saveBtn.textContent = savedIds.has(item.id) ? 'Saved' : 'Save';
+    if (reqForm) {
+      reqForm.hidden = true;
+      reqForm.reset();
+    }
+
+    if (window.openUniLoopModal) window.openUniLoopModal('listingDetailModal', triggerEl);
+  }
+
+  function attachCardGridActions(gridEl, basePath) {
+    if (!gridEl) return;
+    gridEl.addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('[data-card-save]');
+      if (saveBtn) {
+        const id = Number(saveBtn.getAttribute('data-card-save'));
+        if (savedIds.has(id)) {
+          savedIds.delete(id);
+          if (window.UniLoopToast) window.UniLoopToast('Removed from Saved Resources.', 'info');
+        } else {
+          savedIds.add(id);
+          if (window.UniLoopToast) window.UniLoopToast('Saved to your Saved Resources.', 'success');
+        }
+        syncCardSaveButtons(id);
+        return;
+      }
+
+      const detailBtn = e.target.closest('[data-card-detail]');
+      if (detailBtn) {
+        const id = Number(detailBtn.getAttribute('data-card-detail'));
+        const item = data.listings.find((l) => l.id === id);
+        openDetailPopup(item, basePath, detailBtn);
+        return;
+      }
+
+      const reportBtn = e.target.closest('[data-card-report]');
+      if (reportBtn) {
+        const id = Number(reportBtn.getAttribute('data-card-report'));
+        const item = data.listings.find((l) => l.id === id);
+        openReportPopup(item, reportBtn);
+      }
+    });
+  }
+
+  if (detailModal) {
+    const reqToggle = document.getElementById('detailModalRequestToggle');
+    const reqForm = document.getElementById('detailModalRequestForm');
+    const saveBtn = document.getElementById('detailModalSaveBtn');
+    const reportBtn = document.getElementById('detailModalReportBtn');
+
+    if (reqToggle && reqForm) {
+      reqToggle.addEventListener('click', () => {
+        reqForm.hidden = !reqForm.hidden;
+        if (!reqForm.hidden) {
+          const input = document.getElementById('detailModalRequestMsg');
+          if (input) input.focus();
+        }
+      });
+
+      reqForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('detailModalRequestMsg');
+        if (input && !input.value.trim()) {
+          if (window.UniLoopToast) window.UniLoopToast('Please enter a message for the owner.', 'info');
+          return;
+        }
+        reqForm.reset();
+        reqForm.hidden = true;
+        if (window.closeUniLoopModal) window.closeUniLoopModal('listingDetailModal');
+        if (window.UniLoopToast) window.UniLoopToast('Request sent to the owner!', 'success');
+      });
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        if (!activeModalItem) return;
+        const id = activeModalItem.id;
+        if (savedIds.has(id)) {
+          savedIds.delete(id);
+          saveBtn.textContent = 'Save';
+          if (window.UniLoopToast) window.UniLoopToast('Removed from Saved Resources.', 'info');
+        } else {
+          savedIds.add(id);
+          saveBtn.textContent = 'Saved';
+          if (window.UniLoopToast) window.UniLoopToast('Saved to your Saved Resources.', 'success');
+        }
+        syncCardSaveButtons(id);
+      });
+    }
+
+    if (reportBtn) {
+      reportBtn.addEventListener('click', () => {
+        if (!activeModalItem) return;
+        if (window.closeUniLoopModal) window.closeUniLoopModal('listingDetailModal');
+        openReportPopup(activeModalItem, reportBtn);
+      });
+    }
+  }
+
+  if (reportForm) {
+    reportForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (reportReasonEl && !reportReasonEl.value) {
+        if (window.UniLoopToast) window.UniLoopToast('Please select a reason for reporting.', 'info');
+        return;
+      }
+      reportForm.reset();
+      if (window.closeUniLoopModal) window.closeUniLoopModal('cardReportModal');
+      if (window.UniLoopToast) window.UniLoopToast('Report submitted for moderator review.', 'success');
+    });
+  }
+
+  // =========================================================
   // STUDENT DASHBOARD 3-ITEM EXPLORE PREVIEW (student/dashboard.php)
   // =========================================================
   const dashExploreGrid = document.getElementById('dashboardExploreGrid');
@@ -94,29 +277,7 @@
       .map((item) => renderListingCard(item, 'h3', { showActions: true, basePath: '../' }))
       .join('');
 
-    dashExploreGrid.addEventListener('click', (e) => {
-      const saveBtn = e.target.closest('[data-card-save]');
-      if (saveBtn) {
-        const id = Number(saveBtn.getAttribute('data-card-save'));
-        if (savedIds.has(id)) {
-          savedIds.delete(id);
-          saveBtn.classList.remove('is-saved');
-          saveBtn.setAttribute('aria-pressed', 'false');
-          if (window.UniLoopToast) window.UniLoopToast('Removed from Saved Resources.', 'info');
-        } else {
-          savedIds.add(id);
-          saveBtn.classList.add('is-saved');
-          saveBtn.setAttribute('aria-pressed', 'true');
-          if (window.UniLoopToast) window.UniLoopToast('Saved to your Saved Resources.', 'success');
-        }
-        return;
-      }
-      const reportBtn = e.target.closest('[data-card-report]');
-      if (reportBtn) {
-        const id = Number(reportBtn.getAttribute('data-card-report'));
-        window.location.href = `report.php?id=${id}`;
-      }
-    });
+    attachCardGridActions(dashExploreGrid, '../');
   }
 
   // =========================================================
@@ -214,55 +375,7 @@
     }
 
     renderExplore();
-
-    // Instagram-style Save Icon & Card Report Button
-    const reportTargetEl = document.getElementById('cardReportTarget');
-    const reportForm = document.getElementById('cardReportForm');
-    const reportReasonEl = document.getElementById('cardReportReason');
-
-    grid.addEventListener('click', (e) => {
-      const saveBtn = e.target.closest('[data-card-save]');
-      if (saveBtn) {
-        const id = Number(saveBtn.getAttribute('data-card-save'));
-        if (savedIds.has(id)) {
-          savedIds.delete(id);
-          saveBtn.classList.remove('is-saved');
-          saveBtn.setAttribute('aria-pressed', 'false');
-          if (window.UniLoopToast) window.UniLoopToast('Removed from Saved Resources.', 'info');
-        } else {
-          savedIds.add(id);
-          saveBtn.classList.add('is-saved');
-          saveBtn.setAttribute('aria-pressed', 'true');
-          if (window.UniLoopToast) window.UniLoopToast('Saved to your Saved Resources.', 'success');
-        }
-        return;
-      }
-
-      const reportBtn = e.target.closest('[data-card-report]');
-      if (reportBtn) {
-        const id = Number(reportBtn.getAttribute('data-card-report'));
-        const item = data.listings.find((l) => l.id === id);
-        if (item && document.getElementById('cardReportModal')) {
-          if (reportTargetEl) reportTargetEl.textContent = `Reporting: ${item.title}`;
-          if (window.openUniLoopModal) window.openUniLoopModal('cardReportModal', reportBtn);
-        } else if (item) {
-          window.location.href = `${grid.getAttribute('data-base-path') || ''}student/report.php?id=${item.id}`;
-        }
-      }
-    });
-
-    if (reportForm) {
-      reportForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (reportReasonEl && !reportReasonEl.value) {
-          if (window.UniLoopToast) window.UniLoopToast('Please select a reason for reporting.', 'info');
-          return;
-        }
-        reportForm.reset();
-        if (window.closeUniLoopModal) window.closeUniLoopModal('cardReportModal');
-        if (window.UniLoopToast) window.UniLoopToast('Report submitted for moderator review.', 'success');
-      });
-    }
+    attachCardGridActions(grid, grid.getAttribute('data-base-path') || '');
   }
 
   // =========================================================

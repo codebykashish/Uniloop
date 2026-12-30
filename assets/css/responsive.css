@@ -84,7 +84,8 @@
     display: none;
   }
 
-  .listing-detail-layout {
+  .listing-detail-layout,
+  .detail-modal-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -110,6 +110,72 @@
     </main>
   </div>
 
+  <!-- Listing Details Popup Modal -->
+  <div id="listingDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal modal--detail">
+      <div class="modal__header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span id="detailModalModeBadge" class="badge badge-sell">Sell</span>
+          <span id="detailModalStatusBadge" class="badge badge-available">Available</span>
+        </div>
+        <button class="modal__close" type="button" data-close-modal="listingDetailModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="detail-modal-grid">
+        <div class="detail-modal-media">
+          <img id="detailModalImage" src="" alt="Resource preview">
+        </div>
+
+        <div>
+          <h2 id="detailModalTitle" style="font-size: 1.35rem; margin-bottom: 6px;"></h2>
+          <div id="detailModalExchange" style="font-size: 1.125rem; font-weight: 800; color: var(--color-purple); margin-bottom: 10px;"></div>
+          <p id="detailModalDescription" class="text-muted" style="font-size: 0.9375rem; margin-bottom: 0;"></p>
+
+          <div class="detail-modal-specs">
+            <div>
+              <span class="detail-modal-spec-label">Category</span>
+              <strong id="detailModalCategory"></strong>
+            </div>
+            <div>
+              <span class="detail-modal-spec-label">Subject</span>
+              <strong id="detailModalSubject"></strong>
+            </div>
+            <div>
+              <span class="detail-modal-spec-label">Course Code</span>
+              <strong id="detailModalCourse"></strong>
+            </div>
+            <div>
+              <span class="detail-modal-spec-label">Condition</span>
+              <strong id="detailModalCondition"></strong>
+            </div>
+          </div>
+
+          <div class="owner-card" style="margin-bottom: 14px; padding: 12px 14px;">
+            <div id="detailModalOwnerAvatar" class="avatar-circle" aria-hidden="true">K</div>
+            <div>
+              <strong id="detailModalOwner" style="display: block; font-size: 0.9375rem;"></strong>
+              <span class="text-muted" style="font-size: 0.8125rem;">Campus handover arranged directly by students</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <button id="detailModalRequestToggle" class="btn btn-primary btn-sm" type="button">Request Resource</button>
+            <button id="detailModalSaveBtn" class="btn btn-outline btn-sm" type="button">Save</button>
+            <button id="detailModalReportBtn" class="card-report-btn" type="button">Report listing</button>
+          </div>
+
+          <form id="detailModalRequestForm" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--color-border);" hidden>
+            <div class="form-group" style="margin-bottom: 10px;">
+              <label class="form-label" for="detailModalRequestMsg">Message to Owner</label>
+              <textarea class="form-textarea" id="detailModalRequestMsg" rows="2" placeholder="Suggest a campus meeting time or swap offer..." required></textarea>
+            </div>
+            <button class="btn btn-primary btn-sm" type="submit">Send Request</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Report Listing Modal -->
   <div id="cardReportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cardReportTitle">
     <div class="modal">
