@@ -362,8 +362,17 @@
       const cardsHtml = myListings
         .map((item) => {
           const statusLabel = item.status.charAt(0).toUpperCase() + item.status.slice(1);
-          const courseMeta = item.courseCode ? `${item.category} · ${item.courseCode}` : item.category;
-          const subjectPart = item.subject ? `${item.subject} · ` : '';
+          const courseMeta = item.courseCode ? `${item.courseCode} · ${item.category}` : item.category;
+          let priceText = item.isFree || item.price === 'Free' ? 'Free' : (item.price || 'Price on request');
+          let priceCls = item.isFree || item.price === 'Free' ? 'listing-card__price listing-card__price--free' : 'listing-card__price';
+          if (item.mode === 'swap') {
+            priceText = 'Swap';
+            priceCls = 'listing-card__price listing-card__price--swap';
+          } else if (item.mode === 'borrow') {
+            priceText = 'Free to Borrow';
+            priceCls = 'listing-card__price listing-card__price--free';
+          }
+
           return `
             <article class="listing-card" data-student-listing-id="${item.id}">
               <div class="listing-card__media">
@@ -371,15 +380,15 @@
                 <span class="badge badge-${item.mode} listing-card__mode-badge">${formatMode(item.mode)}</span>
               </div>
               <div class="listing-card__body">
-                <div class="listing-card__meta">
-                  <span class="listing-card__category">${courseMeta}</span>
+                <div class="listing-card__top-row">
+                  <span class="${priceCls}">${priceText}</span>
+                  <span class="listing-card__rating">★ ${item.conditionRating}/5</span>
                 </div>
                 <h2 class="listing-card__title">${item.title}</h2>
-                <div class="listing-card__exchange">${formatExchange(item)}</div>
-                <p class="listing-card__sub">${subjectPart}★ ${item.conditionRating}/5 · ${item.condition}</p>
+                <p class="listing-card__sub">${courseMeta}</p>
                 <div class="listing-card__footer">
                   <span class="badge badge-${item.status}" data-status-badge>${statusLabel}</span>
-                  <div style="display: flex; gap: 8px;">
+                  <div style="display: flex; gap: 6px;">
                     <button class="btn btn-outline btn-sm" type="button" data-edit-student-listing="${item.id}">Edit</button>
                     <button class="btn btn-danger btn-sm" type="button" data-remove-student-listing="${item.id}">Remove</button>
                   </div>

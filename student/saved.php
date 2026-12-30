@@ -52,14 +52,15 @@
         <article class="listing-card">
           <div class="listing-card__media">
             <img src="../assets/images/feature-resources.jpg" alt="Introduction to Algorithms">
+            <span class="badge badge-sell listing-card__mode-badge">Sell</span>
           </div>
           <div class="listing-card__body">
-            <div class="listing-card__meta">
-              <span class="listing-card__category">Textbooks · CS2040</span>
-              <span class="badge badge-sell">Sell</span>
+            <div class="listing-card__top-row">
+              <span class="listing-card__price">LKR 3,200</span>
+              <span class="listing-card__rating">★ 4/5</span>
             </div>
             <h2 class="listing-card__title">Introduction to Algorithms (4th Ed.)</h2>
-            <p class="listing-card__detail">LKR 3,200</p>
+            <p class="listing-card__sub">CS2040 · Textbooks</p>
             <div class="listing-card__footer">
               <button class="btn btn-outline btn-sm" type="button" data-card-detail="101">View Details</button>
               <button class="btn btn-danger btn-sm" type="button" data-demo-action="remove-saved">Remove</button>
@@ -70,14 +71,15 @@
         <article class="listing-card">
           <div class="listing-card__media">
             <img src="../assets/images/feature-community.jpg" alt="Linear Algebra Lecture Notes">
+            <span class="badge badge-swap listing-card__mode-badge">Swap</span>
           </div>
           <div class="listing-card__body">
-            <div class="listing-card__meta">
-              <span class="listing-card__category">Lecture Notes · MA1020</span>
-              <span class="badge badge-swap">Swap</span>
+            <div class="listing-card__top-row">
+              <span class="listing-card__price listing-card__price--swap">Open to Swap</span>
+              <span class="listing-card__rating">★ 5/5</span>
             </div>
             <h2 class="listing-card__title">Linear Algebra &amp; Differential Equations Notes</h2>
-            <p class="listing-card__detail">Swap for Probability &amp; Statistics notes</p>
+            <p class="listing-card__sub">MA1020 · Swap for Probability &amp; Statistics notes</p>
             <div class="listing-card__footer">
               <button class="btn btn-outline btn-sm" type="button" data-card-detail="102">View Details</button>
               <button class="btn btn-danger btn-sm" type="button" data-demo-action="remove-saved">Remove</button>
@@ -88,14 +90,15 @@
         <article class="listing-card">
           <div class="listing-card__media">
             <img src="../assets/images/feature-exchange.jpg" alt="Organic Chemistry Lab Manual">
+            <span class="badge badge-borrow listing-card__mode-badge">Borrow · Free</span>
           </div>
           <div class="listing-card__body">
-            <div class="listing-card__meta">
-              <span class="listing-card__category">Lab Manuals · CH1105</span>
-              <span class="badge badge-borrow">Borrow</span>
+            <div class="listing-card__top-row">
+              <span class="listing-card__price listing-card__price--free">Free to Borrow</span>
+              <span class="listing-card__rating">★ 4/5</span>
             </div>
             <h2 class="listing-card__title">Organic Chemistry Lab Manual &amp; Goggles</h2>
-            <p class="listing-card__detail">Return by 2027-04-30</p>
+            <p class="listing-card__sub">CH1105 · Lab Manuals</p>
             <div class="listing-card__footer">
               <button class="btn btn-outline btn-sm" type="button" data-card-detail="103">View Details</button>
               <button class="btn btn-danger btn-sm" type="button" data-demo-action="remove-saved">Remove</button>

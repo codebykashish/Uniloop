@@ -29,10 +29,28 @@
 
   const savedIds = new Set([101, 102]);
 
+  function getCardPriceDisplay(item) {
+    if (item.mode === 'sell') {
+      const isFree = item.price === 'Free' || item.price === '0';
+      return {
+        text: isFree ? 'Free' : (item.price || 'Price on request'),
+        cls: isFree ? 'listing-card__price listing-card__price--free' : 'listing-card__price'
+      };
+    }
+    if (item.mode === 'swap') {
+      return { text: 'Open to Swap', cls: 'listing-card__price listing-card__price--swap' };
+    }
+    return { text: 'Free to Borrow', cls: 'listing-card__price listing-card__price--free' };
+  }
+
   function renderListingCard(item, headingTag = 'h3', options = { showActions: true, basePath: '' }) {
-    const ratingText = item.conditionRating ? `★ ${item.conditionRating}/5 · ` : '';
+    const ratingHtml = item.conditionRating ? `<span class="listing-card__rating">★ ${item.conditionRating}/5</span>` : '';
     const base = options.basePath || '';
     const isSaved = savedIds.has(item.id);
+    const priceInfo = getCardPriceDisplay(item);
+    const subLine = item.mode === 'swap' && item.swapPreference
+      ? `${item.courseCode} · ${item.swapPreference}`
+      : `${item.courseCode} · ${item.category}`;
 
     const saveButtonHtml = options.showActions
       ? `<button type="button" class="card-save-btn ${isSaved ? 'is-saved' : ''}" data-card-save="${item.id}" aria-label="${isSaved ? 'Remove from saved' : 'Save listing'}" aria-pressed="${isSaved}">
@@ -44,18 +62,12 @@
 
     const detailModalEl = document.getElementById('listingDetailModal');
     const detailBtnHtml = detailModalEl
-      ? `<button type="button" class="btn btn-primary btn-sm" data-card-detail="${item.id}">View Details</button>`
-      : `<a class="btn btn-primary btn-sm" href="${base}listing.php?id=${item.id}">View Details</a>`;
+      ? `<button type="button" class="btn btn-outline btn-sm" data-card-detail="${item.id}">View Details</button>`
+      : `<a class="btn btn-outline btn-sm" href="${base}listing.php?id=${item.id}">View Details</a>`;
 
     const footerHtml = options.showActions
       ? `<div class="listing-card__footer">
-            <button type="button" class="card-report-btn" data-card-report="${item.id}" aria-label="Report ${item.title}">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
-                <line x1="4" y1="22" x2="4" y2="15"></line>
-              </svg>
-              Report
-            </button>
+            <span class="badge badge-${item.status}">${formatStatusLabel(item.status)}</span>
             ${detailBtnHtml}
           </div>`
       : '';
@@ -67,12 +79,12 @@
           ${saveButtonHtml}
         </div>
         <div class="listing-card__body">
-          <div class="listing-card__meta">
-            <span class="listing-card__category">${item.category} · ${item.courseCode}</span>
+          <div class="listing-card__top-row">
+            <span class="${priceInfo.cls}">${priceInfo.text}</span>
+            ${ratingHtml}
           </div>
           <${headingTag} class="listing-card__title">${item.title}</${headingTag}>
-          <div class="listing-card__exchange">${getExchangeSummary(item)}</div>
-          <p class="listing-card__sub">${item.subject} · ${ratingText}${item.condition}</p>
+          <p class="listing-card__sub">${subLine}</p>
           ${footerHtml}
         </div>
       </article>`;

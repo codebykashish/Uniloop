@@ -79,15 +79,15 @@
 }
 
 .btn-outline {
-  background-color: transparent;
-  border-color: var(--color-border);
+  background-color: var(--color-white);
+  border-color: #D8D5E6;
   color: var(--color-navy);
 }
 
 .btn-outline:hover:not(:disabled) {
-  border-color: var(--color-purple);
-  color: var(--color-purple);
-  background-color: var(--color-lavender-soft);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+  background-color: var(--color-navy);
 }
 
 .btn-outline-light {
@@ -113,12 +113,15 @@
 }
 
 .btn-danger {
-  background-color: var(--color-danger-bg);
-  color: var(--color-danger-text);
+  background-color: var(--color-white);
+  border-color: #FCA5A5;
+  color: #DC2626;
 }
 
 .btn-danger:hover:not(:disabled) {
-  background-color: #FBD5D5;
+  background-color: #DC2626;
+  border-color: #DC2626;
+  color: var(--color-white);
 }
 
 .btn-sm {
@@ -398,10 +401,11 @@
   color: var(--color-purple);
 }
 
-/* Badges */
+/* Badges — Crisp Editorial Pills & Dot Status */
 .badge {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
@@ -411,46 +415,84 @@
 }
 
 .badge-sell {
-  background: var(--color-info-bg);
-  color: var(--color-info-text);
+  background: var(--color-navy);
+  color: var(--color-white);
 }
 
 .badge-swap {
-  background: #E6F7F1;
-  color: #116446;
+  background: var(--color-purple);
+  color: var(--color-white);
 }
 
 .badge-borrow {
-  background: var(--color-warning-bg);
-  color: var(--color-warning-text);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--color-navy);
+  border: 1px solid rgba(23, 27, 53, 0.14);
 }
 
 .badge-available,
 .badge-accepted,
 .badge-active,
-.badge-reviewed {
-  background: var(--color-success-bg);
-  color: var(--color-success-text);
-}
-
+.badge-reviewed,
 .badge-reserved,
-.badge-pending {
-  background: var(--color-warning-bg);
-  color: var(--color-warning-text);
-}
-
+.badge-pending,
 .badge-completed,
 .badge-dismissed,
-.badge-neutral {
-  background: var(--color-neutral-bg);
-  color: var(--color-neutral-text);
-}
-
+.badge-neutral,
 .badge-removed,
 .badge-rejected,
 .badge-deactivated {
-  background: var(--color-danger-bg);
-  color: var(--color-danger-text);
+  background: var(--color-white);
+  color: var(--color-navy);
+  border: 1px solid var(--color-border);
+}
+
+.badge-available::before,
+.badge-accepted::before,
+.badge-active::before,
+.badge-reviewed::before,
+.badge-reserved::before,
+.badge-pending::before,
+.badge-completed::before,
+.badge-dismissed::before,
+.badge-neutral::before,
+.badge-removed::before,
+.badge-rejected::before,
+.badge-deactivated::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.badge-available::before,
+.badge-accepted::before,
+.badge-active::before,
+.badge-reviewed::before {
+  background: #16A34A;
+}
+
+.badge-reserved::before,
+.badge-pending::before {
+  background: #D97706;
+}
+
+.badge-completed::before,
+.badge-dismissed::before,
+.badge-neutral::before {
+  background: #64748B;
+}
+
+.badge-removed::before,
+.badge-rejected::before,
+.badge-deactivated::before {
+  background: #DC2626;
+}
+
+.badge-info {
+  background: var(--color-navy);
+  color: var(--color-white);
 }
 
 /* Cards & Listing Cards */
@@ -466,23 +508,23 @@
   display: flex;
   flex-direction: column;
   background: var(--color-white);
-  border: 1px solid var(--color-border);
+  border: 1px solid #EAE8F2;
   border-radius: var(--radius-card);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
 .listing-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: #D7D2F0;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(23, 27, 53, 0.08);
+  border-color: #CFC9EC;
 }
 
 .listing-card__media {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: var(--color-lavender);
+  background: #F4F2FA;
   overflow: hidden;
 }
 
@@ -490,6 +532,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.listing-card:hover .listing-card__media img {
+  transform: scale(1.03);
 }
 
 .listing-card__mode-badge {
@@ -553,53 +600,66 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: var(--space-5);
-  gap: var(--space-3);
+  padding: 14px 16px 16px;
+  gap: 6px;
 }
 
-.listing-card__meta {
+.listing-card__top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
 }
 
-.listing-card__category {
+.listing-card__price {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.01em;
+}
+
+.listing-card__price--free {
+  color: #0F766E;
+}
+
+.listing-card__price--swap {
+  color: var(--color-purple);
+}
+
+.listing-card__rating {
   font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-muted);
+  font-weight: 700;
+  color: var(--color-navy);
 }
 
 .listing-card__title {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--color-navy);
-  margin: 0;
-}
-
-.listing-card__detail {
-  font-size: 0.875rem;
-  color: var(--color-charcoal);
-  font-weight: 600;
-}
-
-.listing-card__exchange {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--color-lavender);
-  color: var(--color-navy);
-  font-size: 0.875rem;
+  font-size: 0.975rem;
   font-weight: 700;
   line-height: 1.35;
+  color: var(--color-navy);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .listing-card__sub {
   font-size: 0.8125rem;
   color: var(--color-muted);
   margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listing-card__footer {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
 }
 
 .listing-card--add {
