@@ -28,17 +28,16 @@
       <div class="app-sidebar__role">Student Area</div>
       <nav class="sidebar-nav">
         <a class="sidebar-link is-active" href="dashboard.php">Overview</a>
+        <a class="sidebar-link" href="explore.php">Explore</a>
         <a class="sidebar-link" href="listings.php">My Listings</a>
-        <a class="sidebar-link" href="listing-form.php">Add Listing</a>
         <a class="sidebar-link" href="requests.php">My Requests</a>
         <a class="sidebar-link" href="received-requests.php">Received Requests</a>
         <a class="sidebar-link" href="saved.php">Saved Resources</a>
         <a class="sidebar-link" href="profile.php">My Profile</a>
-        <a class="sidebar-link" href="report.php">Report Listing</a>
       </nav>
 
       <div class="app-sidebar__footer">
-        <a class="sidebar-link" href="../explore.php">Browse Marketplace</a>
+        <a class="sidebar-link" href="../index.php">Public Home</a>
         <a class="sidebar-link" href="../index.php">Log Out</a>
       </div>
     </aside>
@@ -46,95 +45,91 @@
     <main class="app-main">
       <div class="page-header">
         <div>
-          <span class="demo-pill" style="margin-bottom: 8px;">Student Overview</span>
           <h1 class="page-header__title">Welcome back, Maya</h1>
-          <p class="text-muted" style="margin-bottom: 0;">Manage your shared materials, requests and saved items from one place.</p>
+          <p class="text-muted" style="margin-bottom: 0;">Here is what is happening across your listings and requests.</p>
         </div>
-        <a class="btn btn-primary" href="listing-form.php">+ Post a Resource</a>
+        <a class="btn btn-primary" href="listings.php?add=1">+ Add Listing</a>
       </div>
 
-      <!-- 4 Simple Clickable Overview Cards -->
-      <section class="stats-grid" aria-label="Quick summary">
-        <a class="stat-card" href="listings.php">
-          <span class="stat-card__label">My Listings</span>
-          <span class="stat-card__value">4</span>
-          <span class="stat-card__hint">Manage listings →</span>
+      <!-- Clean Scannable Summary Strip -->
+      <section class="overview-strip" aria-label="Account summary">
+        <a class="overview-metric" href="listings.php">
+          <span class="overview-metric__num">4</span>
+          <span class="overview-metric__label">Active Listings</span>
         </a>
-        <a class="stat-card" href="received-requests.php">
-          <span class="stat-card__label">Incoming Requests</span>
-          <span class="stat-card__value">2</span>
-          <span class="stat-card__hint">Review &amp; respond →</span>
+        <a class="overview-metric" href="received-requests.php">
+          <span class="overview-metric__num">3</span>
+          <span class="overview-metric__label">Incoming Requests</span>
         </a>
-        <a class="stat-card" href="requests.php">
-          <span class="stat-card__label">My Requests</span>
-          <span class="stat-card__value">4</span>
-          <span class="stat-card__hint">Track status →</span>
+        <a class="overview-metric" href="requests.php">
+          <span class="overview-metric__num">4</span>
+          <span class="overview-metric__label">Sent Requests</span>
         </a>
-        <a class="stat-card" href="saved.php">
-          <span class="stat-card__label">Saved Items</span>
-          <span class="stat-card__value">3</span>
-          <span class="stat-card__hint">View saved →</span>
+        <a class="overview-metric" href="saved.php">
+          <span class="overview-metric__num">3</span>
+          <span class="overview-metric__label">Saved Items</span>
         </a>
       </section>
 
-      <!-- Clear 3-Step Action Guide -->
-      <h2 style="font-size: 1.125rem; margin-bottom: 16px;">What would you like to do?</h2>
-      <section class="quick-actions-grid" aria-label="Quick actions">
-        <a class="action-tile" href="listing-form.php">
-          <div class="action-tile__icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      <div class="overview-grid">
+        <!-- Left Column: Incoming Requests Needing Action -->
+        <section class="card">
+          <div class="overview-section-head">
+            <h2>Incoming Requests</h2>
+            <a href="received-requests.php" style="font-size: 0.875rem; font-weight: 600;">View by product</a>
           </div>
-          <h3>Share a Resource</h3>
-          <p>Post a textbook, notes or lab kit to sell, swap or lend.</p>
-        </a>
 
-        <a class="action-tile" href="../explore.php">
-          <div class="action-tile__icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          </div>
-          <h3>Find Study Materials</h3>
-          <p>Search campus listings by course code, subject or mode.</p>
-        </a>
-
-        <a class="action-tile" href="received-requests.php">
-          <div class="action-tile__icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </div>
-          <h3>Check Requests</h3>
-          <p>Accept or decline incoming requests from fellow students.</p>
-        </a>
-      </section>
-
-      <!-- Minimal Recent Activity -->
-      <section class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <h2 style="font-size: 1.125rem; margin: 0;">Recent Activity</h2>
-          <a href="requests.php" style="font-size: 0.875rem; font-weight: 600;">See all →</a>
-        </div>
-        <div class="activity-list">
-          <div class="activity-item">
+          <div class="overview-list-row">
             <div>
-              <div class="activity-item__title">Nadeesha Gamage requested Web Engineering Notes</div>
-              <div class="activity-item__sub">Received Request · 2026-12-29</div>
+              <strong style="display: block; color: var(--color-navy); font-size: 0.9375rem;">Web Engineering Notes &amp; Cheat Sheets</strong>
+              <span class="text-muted" style="font-size: 0.8125rem;">Nadeesha Gamage · Dec 29</span>
             </div>
             <span class="badge badge-pending">Pending</span>
           </div>
-          <div class="activity-item">
+
+          <div class="overview-list-row">
             <div>
-              <div class="activity-item__title">You requested Introduction to Algorithms (4th Ed.)</div>
-              <div class="activity-item__sub">My Request · 2026-12-28</div>
+              <strong style="display: block; color: var(--color-navy); font-size: 0.9375rem;">Discrete Mathematics Textbook</strong>
+              <span class="text-muted" style="font-size: 0.8125rem;">Supun Rathnayake · Dec 27</span>
             </div>
             <span class="badge badge-pending">Pending</span>
           </div>
-          <div class="activity-item">
+
+          <div class="overview-list-row">
             <div>
-              <div class="activity-item__title">Dilan Fernando accepted Organic Chemistry Lab Manual</div>
-              <div class="activity-item__sub">My Request · 2026-12-26</div>
+              <strong style="display: block; color: var(--color-navy); font-size: 0.9375rem;">Physics Lab Kit</strong>
+              <span class="text-muted" style="font-size: 0.8125rem;">Kavindi Jayasuriya · Dec 22</span>
             </div>
             <span class="badge badge-accepted">Accepted</span>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <!-- Right Column: Clean Quick Actions -->
+        <section class="card">
+          <div class="overview-section-head">
+            <h2>Quick Actions</h2>
+          </div>
+
+          <div class="shortcut-list">
+            <a class="shortcut-item" href="listings.php?add=1">
+              <span>Post a new book or notes</span>
+              <span>+</span>
+            </a>
+            <a class="shortcut-item" href="explore.php">
+              <span>Explore campus materials</span>
+              <span>Browse</span>
+            </a>
+            <a class="shortcut-item" href="received-requests.php">
+              <span>Reply to requests</span>
+              <span>2 new</span>
+            </a>
+            <a class="shortcut-item" href="profile.php">
+              <span>Update profile photo</span>
+              <span>Edit</span>
+            </a>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
 

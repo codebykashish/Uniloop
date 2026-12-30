@@ -526,5 +526,231 @@
     });
 
     renderStudentCards();
+
+    // Auto-open Add Listing modal if navigated with ?add=1
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('add') === '1') {
+      openListingModal(null, openAddBtn);
+    }
+  }
+
+  // =========================================================
+  // RECEIVED REQUESTS GROUPED BY PRODUCT + MESSAGING
+  // =========================================================
+  const groupedContainer = document.getElementById('receivedRequestsGrouped');
+  const productFilter = document.getElementById('receivedProductFilter');
+
+  if (groupedContainer) {
+    const productGroups = [
+      {
+        productId: 'prod-1',
+        productTitle: 'Web Engineering Notes & Cheat Sheets',
+        productMeta: 'Sell · LKR 900',
+        image: '../assets/images/feature-resources.jpg',
+        requests: [
+          {
+            id: 'RCV-301',
+            requester: 'Nadeesha Gamage',
+            date: '2026-12-29 · 2:15 PM',
+            status: 'pending',
+            messages: [
+              { sender: 'them', text: 'Hi! Can we meet near the main library after 2 PM?', time: 'Dec 29, 2:15 PM' }
+            ]
+          },
+          {
+            id: 'RCV-304',
+            requester: 'Tharushi Fernando',
+            date: '2026-12-28 · 10:40 AM',
+            status: 'pending',
+            messages: [
+              { sender: 'them', text: 'Are the lecture slides printed in colour? Interested in buying today.', time: 'Dec 28, 10:40 AM' }
+            ]
+          }
+        ]
+      },
+      {
+        productId: 'prod-2',
+        productTitle: 'Discrete Mathematics Textbook',
+        productMeta: 'Swap · For OS Textbook',
+        image: '../assets/images/feature-community.jpg',
+        requests: [
+          {
+            id: 'RCV-302',
+            requester: 'Supun Rathnayake',
+            date: '2026-12-27 · 4:05 PM',
+            status: 'pending',
+            messages: [
+              { sender: 'them', text: 'Interested in swapping for my Operating Systems book (good condition).', time: 'Dec 27, 4:05 PM' }
+            ]
+          }
+        ]
+      },
+      {
+        productId: 'prod-3',
+        productTitle: 'Physics Lab Kit',
+        productMeta: 'Borrow · Free',
+        image: '../assets/images/feature-exchange.jpg',
+        requests: [
+          {
+            id: 'RCV-303',
+            requester: 'Kavindi Jayasuriya',
+            date: '2026-12-22 · 11:20 AM',
+            status: 'accepted',
+            messages: [
+              { sender: 'them', text: 'Would love to borrow this until April.', time: 'Dec 22, 11:20 AM' },
+              { sender: 'me', text: 'Sure! Let us meet outside Lab 2 tomorrow morning.', time: 'Dec 22, 12:05 PM' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    if (productFilter) {
+      productGroups.forEach((group) => {
+        const opt = document.createElement('option');
+        opt.value = group.productId;
+        opt.textContent = `${group.productTitle} (${group.requests.length})`;
+        productFilter.appendChild(opt);
+      });
+    }
+
+    let activeThread = null;
+    const msgTitleEl = document.getElementById('requestMessageTitle');
+    const msgSubEl = document.getElementById('requestMessageSubtitle');
+    const msgBox = document.getElementById('messageThreadBox');
+    const msgForm = document.getElementById('messageReplyForm');
+    const msgInput = document.getElementById('messageReplyInput');
+
+    function renderMessageThread() {
+      if (!activeThread || !msgBox) return;
+      msgBox.innerHTML = activeThread.req.messages
+        .map(
+          (m) => `
+          <div class="message-bubble ${m.sender === 'me' ? 'message-bubble--outgoing' : 'message-bubble--incoming'}">
+            <div>${m.text}</div>
+            <span class="message-bubble__meta">${m.sender === 'me' ? 'You' : activeThread.req.requester} · ${m.time}</span>
+          </div>`
+        )
+        .join('');
+      msgBox.scrollTop = msgBox.scrollHeight;
+    }
+
+    function renderGroupedRequests() {
+      const selected = productFilter ? productFilter.value : 'all';
+      const visibleGroups =
+        selected === 'all' ? productGroups : productGroups.filter((g) => g.productId === selected);
+
+      groupedContainer.innerHTML = visibleGroups
+        .map((group) => {
+          const rowsHtml = group.requests
+            .map((req) => {
+              const latestMsg = req.messages[req.messages.length - 1];
+              const badgeClass =
+                req.status === 'accepted'
+                  ? 'badge-accepted'
+                  : req.status === 'rejected'
+                  ? 'badge-rejected'
+                  : 'badge-pending';
+              const badgeLabel = req.status === 'rejected' ? 'Declined' : req.status.charAt(0).toUpperCase() + req.status.slice(1);
+              return `
+                <div class="product-request-item" data-req-id="${req.id}">
+                  <div class="product-request-item__who">
+                    <div class="avatar-circle" aria-hidden="true">${req.requester.charAt(0)}</div>
+                    <div>
+                      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <strong style="color: var(--color-navy);">${req.requester}</strong>
+                        <span class="text-muted" style="font-size: 0.75rem;">${req.date}</span>
+                      </div>
+                      <p style="margin: 4px 0 0; font-size: 0.875rem; color: var(--color-charcoal);">${latestMsg ? latestMsg.text : ''}</p>
+                    </div>
+                  </div>
+                  <div class="product-request-item__actions">
+                    <span class="badge ${badgeClass}">${badgeLabel}</span>
+                    <button class="btn btn-outline btn-sm" type="button" data-open-msg="${group.productId}:${req.id}">Message (${req.messages.length})</button>
+                    ${
+                      req.status === 'pending'
+                        ? `<button class="btn btn-primary btn-sm" type="button" data-req-action="accept:${group.productId}:${req.id}">Accept</button>
+                           <button class="btn btn-danger btn-sm" type="button" data-req-action="reject:${group.productId}:${req.id}">Decline</button>`
+                        : ''
+                    }
+                  </div>
+                </div>`;
+            })
+            .join('');
+
+          return `
+            <section class="product-request-group" aria-label="${group.productTitle}">
+              <div class="product-request-group__header">
+                <div class="product-request-group__product">
+                  <img class="product-request-group__thumb" src="${group.image}" alt="${group.productTitle}">
+                  <div>
+                    <strong style="color: var(--color-navy); display: block;">${group.productTitle}</strong>
+                    <span class="text-muted" style="font-size: 0.8125rem;">${group.productMeta}</span>
+                  </div>
+                </div>
+                <span class="badge badge-info">${group.requests.length} ${group.requests.length === 1 ? 'request' : 'requests'}</span>
+              </div>
+              <div>${rowsHtml}</div>
+            </section>`;
+        })
+        .join('');
+    }
+
+    if (productFilter) {
+      productFilter.addEventListener('change', renderGroupedRequests);
+    }
+
+    groupedContainer.addEventListener('click', (e) => {
+      const msgBtn = e.target.closest('[data-open-msg]');
+      if (msgBtn) {
+        const [prodId, reqId] = msgBtn.getAttribute('data-open-msg').split(':');
+        const group = productGroups.find((g) => g.productId === prodId);
+        const req = group ? group.requests.find((r) => r.id === reqId) : null;
+        if (group && req) {
+          activeThread = { group, req };
+          if (msgTitleEl) msgTitleEl.textContent = `Chat with ${req.requester}`;
+          if (msgSubEl) msgSubEl.textContent = `Regarding: ${group.productTitle}`;
+          renderMessageThread();
+          if (window.openUniLoopModal) window.openUniLoopModal('requestMessageModal', msgBtn);
+        }
+        return;
+      }
+
+      const actBtn = e.target.closest('[data-req-action]');
+      if (actBtn) {
+        const [action, prodId, reqId] = actBtn.getAttribute('data-req-action').split(':');
+        const group = productGroups.find((g) => g.productId === prodId);
+        const req = group ? group.requests.find((r) => r.id === reqId) : null;
+        if (req) {
+          req.status = action === 'accept' ? 'accepted' : 'rejected';
+          renderGroupedRequests();
+          if (window.UniLoopToast) {
+            window.UniLoopToast(
+              action === 'accept' ? `Accepted request from ${req.requester}.` : `Declined request from ${req.requester}.`,
+              action === 'accept' ? 'success' : 'info'
+            );
+          }
+        }
+      }
+    });
+
+    if (msgForm && msgInput) {
+      msgForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = msgInput.value.trim();
+        if (!text || !activeThread) return;
+        activeThread.req.messages.push({
+          sender: 'me',
+          text,
+          time: 'Just now'
+        });
+        msgInput.value = '';
+        renderMessageThread();
+        renderGroupedRequests();
+        if (window.UniLoopToast) window.UniLoopToast('Message sent.', 'success');
+      });
+    }
+
+    renderGroupedRequests();
   }
 })();

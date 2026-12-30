@@ -27,16 +27,15 @@
       <div class="app-sidebar__role">Student Area</div>
       <nav class="sidebar-nav">
         <a class="sidebar-link" href="dashboard.php">Overview</a>
+        <a class="sidebar-link" href="explore.php">Explore</a>
         <a class="sidebar-link" href="listings.php">My Listings</a>
-        <a class="sidebar-link" href="listing-form.php">Add Listing</a>
         <a class="sidebar-link" href="requests.php">My Requests</a>
         <a class="sidebar-link" href="received-requests.php">Received Requests</a>
         <a class="sidebar-link is-active" href="saved.php">Saved Resources</a>
         <a class="sidebar-link" href="profile.php">My Profile</a>
-        <a class="sidebar-link" href="report.php">Report Listing</a>
       </nav>
       <div class="app-sidebar__footer">
-        <a class="sidebar-link" href="../explore.php">Browse Marketplace</a>
+        <a class="sidebar-link" href="../index.php">Public Home</a>
         <a class="sidebar-link" href="../index.php">Log Out</a>
       </div>
     </aside>

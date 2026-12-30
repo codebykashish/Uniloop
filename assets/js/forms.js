@@ -297,8 +297,44 @@
     });
   }
 
-  // 6. Student Profile Form (student/profile.php)
+  // 6. Student Profile Form & Photo Upload (student/profile.php)
   const profileForm = document.getElementById('profileForm');
+  const photoInput = document.getElementById('profilePhotoInput');
+  const photoImg = document.getElementById('profilePhotoImg');
+  const photoInitial = document.getElementById('profilePhotoInitial');
+  const photoRemoveBtn = document.getElementById('profilePhotoRemoveBtn');
+
+  if (photoInput && photoImg && photoInitial) {
+    photoInput.addEventListener('change', () => {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        photoImg.src = ev.target.result;
+        photoImg.hidden = false;
+        photoInitial.hidden = true;
+        if (photoRemoveBtn) photoRemoveBtn.hidden = false;
+        if (window.UniLoopToast) {
+          window.UniLoopToast('Profile photo updated (local preview).', 'success');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    if (photoRemoveBtn) {
+      photoRemoveBtn.addEventListener('click', () => {
+        photoInput.value = '';
+        photoImg.src = '';
+        photoImg.hidden = true;
+        photoInitial.hidden = false;
+        photoRemoveBtn.hidden = true;
+        if (window.UniLoopToast) {
+          window.UniLoopToast('Profile photo removed.', 'info');
+        }
+      });
+    }
+  }
+
   if (profileForm) {
     profileForm.addEventListener('submit', (e) => {
       e.preventDefault();

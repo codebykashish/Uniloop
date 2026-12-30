@@ -27,19 +27,39 @@
     return '';
   }
 
-  function renderListingCard(item, headingTag = 'h3', options = { showActions: true }) {
+  const savedIds = new Set([101, 102]);
+
+  function renderListingCard(item, headingTag = 'h3', options = { showActions: true, basePath: '' }) {
     const ratingText = item.conditionRating ? `★ ${item.conditionRating}/5 · ` : '';
+    const base = options.basePath || '';
+    const isSaved = savedIds.has(item.id);
+
+    const saveButtonHtml = options.showActions
+      ? `<button type="button" class="card-save-btn ${isSaved ? 'is-saved' : ''}" data-card-save="${item.id}" aria-label="${isSaved ? 'Remove from saved' : 'Save listing'}" aria-pressed="${isSaved}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>`
+      : '';
+
     const footerHtml = options.showActions
       ? `<div class="listing-card__footer">
-            <span class="badge badge-${item.status}">${formatStatusLabel(item.status)}</span>
-            <a class="btn btn-primary btn-sm" href="listing.php?id=${item.id}">View Details</a>
+            <button type="button" class="card-report-btn" data-card-report="${item.id}" aria-label="Report ${item.title}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                <line x1="4" y1="22" x2="4" y2="15"></line>
+              </svg>
+              Report
+            </button>
+            <a class="btn btn-primary btn-sm" href="${base}listing.php?id=${item.id}">View Details</a>
           </div>`
       : '';
     return `
       <article class="listing-card">
         <div class="listing-card__media">
-          <img src="${item.image}" alt="${item.title}">
+          <img src="${base}${item.image}" alt="${item.title}">
           <span class="badge badge-${item.mode} listing-card__mode-badge">${formatModeLabel(item.mode)}</span>
+          ${saveButtonHtml}
         </div>
         <div class="listing-card__body">
           <div class="listing-card__meta">
@@ -60,7 +80,7 @@
   if (previewGrid) {
     previewGrid.innerHTML = data.listings
       .slice(0, 3)
-      .map((item) => renderListingCard(item, 'h3', { showActions: false }))
+      .map((item) => renderListingCard(item, 'h3', { showActions: false, basePath: '' }))
       .join('');
   }
 
@@ -118,7 +138,10 @@
       if (emptyState) emptyState.hidden = true;
       const slice = filtered.slice(0, visibleLimit);
 
-      grid.innerHTML = slice.map((item) => renderListingCard(item, 'h2')).join('');
+      const gridBasePath = grid.getAttribute('data-base-path') || '';
+      grid.innerHTML = slice
+        .map((item) => renderListingCard(item, 'h2', { showActions: true, basePath: gridBasePath }))
+        .join('');
 
       if (loadMoreBtn) {
         loadMoreBtn.hidden = filtered.length <= visibleLimit;
@@ -156,6 +179,55 @@
     }
 
     renderExplore();
+
+    // Instagram-style Save Icon & Card Report Button
+    const reportTargetEl = document.getElementById('cardReportTarget');
+    const reportForm = document.getElementById('cardReportForm');
+    const reportReasonEl = document.getElementById('cardReportReason');
+
+    grid.addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('[data-card-save]');
+      if (saveBtn) {
+        const id = Number(saveBtn.getAttribute('data-card-save'));
+        if (savedIds.has(id)) {
+          savedIds.delete(id);
+          saveBtn.classList.remove('is-saved');
+          saveBtn.setAttribute('aria-pressed', 'false');
+          if (window.UniLoopToast) window.UniLoopToast('Removed from Saved Resources.', 'info');
+        } else {
+          savedIds.add(id);
+          saveBtn.classList.add('is-saved');
+          saveBtn.setAttribute('aria-pressed', 'true');
+          if (window.UniLoopToast) window.UniLoopToast('Saved to your Saved Resources.', 'success');
+        }
+        return;
+      }
+
+      const reportBtn = e.target.closest('[data-card-report]');
+      if (reportBtn) {
+        const id = Number(reportBtn.getAttribute('data-card-report'));
+        const item = data.listings.find((l) => l.id === id);
+        if (item && document.getElementById('cardReportModal')) {
+          if (reportTargetEl) reportTargetEl.textContent = `Reporting: ${item.title}`;
+          if (window.openUniLoopModal) window.openUniLoopModal('cardReportModal', reportBtn);
+        } else if (item) {
+          window.location.href = `${grid.getAttribute('data-base-path') || ''}student/report.php?id=${item.id}`;
+        }
+      }
+    });
+
+    if (reportForm) {
+      reportForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (reportReasonEl && !reportReasonEl.value) {
+          if (window.UniLoopToast) window.UniLoopToast('Please select a reason for reporting.', 'info');
+          return;
+        }
+        reportForm.reset();
+        if (window.closeUniLoopModal) window.closeUniLoopModal('cardReportModal');
+        if (window.UniLoopToast) window.UniLoopToast('Report submitted for moderator review.', 'success');
+      });
+    }
   }
 
   // =========================================================

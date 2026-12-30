@@ -18,9 +18,24 @@
   }
 
   .community-banner,
-  .solution-grid {
+  .solution-grid,
+  .explore-side-layout,
+  .overview-grid {
     grid-template-columns: 1fr;
     padding: var(--space-8);
+  }
+
+  .explore-side-layout,
+  .overview-grid {
+    padding: 0;
+  }
+
+  .side-filter-panel {
+    position: static;
+  }
+
+  .overview-strip {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
